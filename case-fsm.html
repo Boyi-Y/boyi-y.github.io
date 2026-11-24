@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261101a">
+  <link rel="stylesheet" href="style.css?v=20261124a">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -19,7 +19,7 @@
 <body>
   <main>
     <header class="site-header compact">
-      <p class="logotype-small"><a href="index.html">Boyi Yang</a></p>
+      <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
       <nav class="site-nav" aria-label="Site">
         <div class="nav-group">
           <a href="index.html#work">Work</a>
@@ -46,9 +46,10 @@
         <dt>When</dt>
         <dd>2026 · Oracle NetSuite</dd>
         <dt>Context</dt>
-        <dd>NetSuite Field Service Management, launched April 2025 on an
-        acquired field-service product &mdash; a Scheduler for the office
-        and a mobile app for the field</dd>
+        <dd>NetSuite Field Service Management: built on NextService, acquired
+        with Next Technik in October 2023, launched in Singapore and the
+        Philippines in April 2025 &mdash; a Scheduler for the office and a
+        mobile app for the field</dd>
         <dt>Scope</dt>
         <dd>Service blueprint and end-to-end journey of the technician,
         scheduler and customer; mobile app redesign &mdash; navigation,
@@ -84,6 +85,12 @@
       and, as a concept, an AI agent behind them. The blueprint was not a
       deliverable; it was how we saw the app as one touchpoint among
       three.</p>
+
+      <div class="figure wide lifecycle">
+        <img src="media/FSM/lifecycle-8-steps@2x.png" width="3456" height="760" alt="The field-service lifecycle in eight cards: 01 Service request, a customer reports a fault or preventive maintenance raises the job (customer); 02 Job planning, priority, skills, parts and entitlement are set on the case (operator); 03 Scheduling and dispatch, a technician is assigned by availability, skills and location (operator, technician); 04 Preparation, the technician reviews the asset's history and checks parts on the van (technician); 05 On-site execution, the work is done and time, photos, materials and sign-off are captured (technician, customer); 06 Job completion, labour, parts used and status land in NetSuite and the board updates (technician, operator); 07 Billing, hours are approved and the invoice is raised from the recorded work (operator, finance); 08 Reporting, productivity, SLA compliance, first-time fix and profitability (operator). Each card shows the photo of the person involved." loading="lazy">
+        <p class="figcap">The field-service lifecycle, end to end: eight steps
+        and who is in each. The blueprint below is this loop in detail.</p>
+      </div>
 
       <div class="figure wide diagram paper scroll">
         <img src="media/FSM/service-blueprint-faf9f7@2x.png?v=20261101c" width="2288" height="1300" alt="Service blueprint in four stages — Prepare, Arrive and diagnose, Perform, Complete — with four lanes: the customer on top (reports a fault, accepts the diagnosis and quote, waits on site, signs off and rates the visit), the technician on the mobile app, the operator on the Scheduler, and NetSuite as the shared record. Dashed lines separate the lanes and accent arrows mark the handoffs: visit confirmed, diagnosis and quote, signature between customer and technician; assignment, job started, parts and status, completed between technician and operator; work order, inventory and labour, billing and next service into the record.">
@@ -181,13 +188,13 @@
       the design.</p>
 
       <div class="figure wide diagram paper scroll">
-        <img src="media/FSM/service-blueprint-agent@2x.png?v=20261101b" width="8800" height="3760" alt="End-to-end service blueprint with the agent overlay. Eleven phases from Request to Follow-up, grouped into before the visit, the day, and after. Lanes top to bottom: measures, evidence, customer actions, line of interaction, onstage technician and mobile app, line of visibility, backstage operator and agent, line of internal interaction, supporting processes. One box per step, arrows between boxes across the lines, and L0 to L4 badges on the boxes where the agent takes part. The mid-day change column is outlined." loading="lazy">
+        <img src="media/FSM/service-blueprint-agent@2x.png?v=20261101g" width="8800" height="3880" alt="End-to-end service blueprint with the agent in it. Eleven phases from Request to Follow-up, grouped into before the visit, the day, and after. Rows: measures, evidence, customer journey, line of interaction, frontstage (technician actions, mobile app), line of visibility, backstage actions (operator, agent), line of internal interaction, support processes. One box per step; terracotta arrows for customer and frontstage hand-offs, teal arrows for backstage and support hand-offs." loading="lazy">
         <p class="figcap">The whole loop with the agent in it: every step for
         the customer, the technician and the operator, the agent backstage,
-        NetSuite beneath. Plain boxes are the service as it runs; badges
-        mark where the agent takes part and how much it may decide. The
-        outlined column, the mid-day change, is the slice shown below.
-        Click to enlarge.</p>
+        NetSuite beneath. The Agent lane is the concept; every other lane is
+        the service as it runs. How much the agent may decide at each moment
+        is the decision tree&rsquo;s job, below. The mid-day change column
+        is the slice shown after it. Click to enlarge.</p>
       </div>
 
       <p>To make that balance explicit rather than a matter of taste, I
@@ -310,7 +317,7 @@
     <footer class="site-footer">
       <p>© <span id="year"></span> Boyi Yang</p>
       <div class="foot-links">
-        <a href="mailto:byang03@gmail.com">byang03@gmail.com</a>
+        <a href="mailto:yang.boyi@outlook.com">yang.boyi@outlook.com</a>
         <a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </footer>

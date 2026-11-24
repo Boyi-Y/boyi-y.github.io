@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
 <title>Boyi Yang · Design leader</title>
 <meta name="description" content="Boyi Yang, design leader in Singapore. Localization for Japan and Asia-Pacific, AI products and service design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +37,8 @@ img, video { display: block; max-width: 100%; }
 
 /* ============ FOLD 1 ============ */
 .top { display: flex; justify-content: space-between; align-items: center; padding-top: 36px; }
-.top .name { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
+.top .name { display: block; line-height: 0; }
+.top .name img { display: block; height: 40px; width: auto; max-width: none; margin: -8px 0 -8px -3px; }
 .top nav { display: flex; gap: 26px; font-size: 15px; }
 .top nav a { text-decoration: none; color: var(--muted); }
 .top nav a:hover { color: var(--ink); }
@@ -50,17 +52,17 @@ img, video { display: block; max-width: 100%; }
 .fold1 h1 em { font-style: normal; }
 /* EB Garamond, applied to the big headings only; UI labels stay in the grotesk */
 .serif { --serif: "EB Garamond", Garamond, Georgia, serif; }
-.serif .fold1 h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(32px, 3.7vw, 50px); line-height: 1.16; max-width: 21em; }
+.serif .fold1 h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(25px, 2.4vw, 34px); line-height: 1.22; max-width: 30em; margin-top: clamp(14px, 2.8vh, 30px); }
 .fold1 h1 .hl-b { color: var(--muted); opacity: 0; animation: rise .8s var(--ease) .9s forwards; display: inline; }
 .serif .fold1 h1 em { font-style: italic; }
 .serif .h2, .serif .contact h2 { font-family: var(--serif); letter-spacing: -0.012em; font-size: clamp(44px, 5vw, 70px); }
 .serif .contact h2 { font-size: clamp(60px, 10vw, 140px); }
-.strengths { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 40px auto 0; padding: 0; max-width: 760px; }
-.strengths li { font-size: 16.5px; line-height: 1; padding: 9px 15px 10px; border: 1px solid rgba(17,17,17,.16); border-radius: 999px; white-space: nowrap; }
+.strengths { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: clamp(14px, 2.6vh, 26px) auto 0; padding: 0; max-width: 1040px; }
+.strengths li { font-size: 15.5px; line-height: 1; padding: 8px 14px 9px; border: 1px solid rgba(17,17,17,.16); border-radius: 999px; white-space: nowrap; }
 .contact .say .meta { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: none; }
 .meta span { white-space: nowrap; }
 .meta span + span::before { content: "·"; margin: 0 10px 0 4px; color: rgba(17,17,17,.3); }
-@media (max-width: 760px) { .fold1 h1, .serif .fold1 h1 { font-size: 28px; margin-top: 36px; } .strengths li { font-size: 15px; padding: 8px 12px 9px; } .meta { line-height: 1.6; } .meta span { display: block; } .meta span + span::before { content: none; } }
+@media (max-width: 760px) { .fold1 h1, .serif .fold1 h1 { font-size: 23px; margin-top: 24px; } .strengths { margin-top: 22px; } .strengths li { font-size: 15px; padding: 8px 12px 9px; } .meta { line-height: 1.6; } .meta span { display: block; } .meta span + span::before { content: none; } }
 .serif .pc h3 { font-family: var(--serif); font-weight: 500; font-size: 27px; letter-spacing: -0.005em; }
 .fold1 h1 #hl-a .w { display: inline-block; opacity: 0; transform: translateY(0.3em); animation: rise .8s var(--ease) forwards; }
 @keyframes rise { to { opacity: 1; transform: none; } }
@@ -84,9 +86,9 @@ img, video { display: block; max-width: 100%; }
 
 /* ============ hero pop-up book ============ */
 .book-wrap { width: min(680px, 100%); }
-.book { width: 100%; height: min(470px, 54vh); outline: none; border-radius: 16px; }
+.book { width: 100%; height: clamp(280px, calc(100vh - 390px), 600px); height: clamp(280px, calc(100svh - 390px), 600px); outline: none; border-radius: 16px; }
 .book:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
-.book canvas { display: block; }
+.book canvas { display: block; filter: drop-shadow(0 calc(16px + var(--lift, 0) * 1.2px) calc(16px + var(--lift, 0) * .8px) rgba(90, 60, 30, calc(.24 - var(--lift, 0) * .012))); }
 .book-stage { position: relative; }
 .book-ui { opacity: 0; transition: opacity .5s ease .6s; }
 .book-wrap.open .book-ui { opacity: 1; }
@@ -106,9 +108,8 @@ img, video { display: block; max-width: 100%; }
 .dots i.on { background: #283569; width: 16px; border-radius: 3px; }
 
 /* ============ FOLD 3: four vertical cards ============ */
-.fold3 { padding-top: 140px; }
-.fold3 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
-.fold3 .head p { color: var(--muted); max-width: 36ch; font-size: 16px; }
+.fold3 { padding-top: clamp(40px, 6vh, 64px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cards { display: flex; gap: 16px; height: 620px; }
 .pc { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; overflow: hidden; text-decoration: none; background: var(--c); transition: flex-grow .7s var(--ease); isolation: isolate; }
 .pc .art { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; transition: transform .7s var(--ease), opacity .5s; }
@@ -159,7 +160,7 @@ img, video { display: block; max-width: 100%; }
 .pc .lens video { position: absolute; left: -32%; top: -5.5%; width: 163.6%; max-width: none; display: block; }
 .pc .lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.4), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 14px rgba(0,0,0,.16); pointer-events: none; }
 /* FSM card: the dispatcher's board with the technician's phone in front */
-.pc .handset { position: absolute; left: 18%; top: 10%; width: 25%; padding: 5px; border-radius: 27px; background: #141416; box-shadow: inset 0 0 0 1.5px #4a4a50, 0 26px 34px -14px rgba(40,20,10,.5); }
+.pc .handset { position: absolute; left: -2%; bottom: -4.5%; width: 25%; padding: 5px; border-radius: 27px; background: #141416; box-shadow: inset 0 0 0 1.5px #4a4a50, 0 26px 34px -14px rgba(40,20,10,.5); }
 .pc .handset .scr { position: relative; aspect-ratio: 375 / 856; border-radius: 22px; overflow: hidden; background: #f1efe9; }
 .pc .handset img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* a tap on the first job pushes the job view in, then it goes back: loops while the page is open */
@@ -197,15 +198,15 @@ img, video { display: block; max-width: 100%; }
   .pc:hover .more, .pc:focus-within .more { grid-template-rows: 1fr; opacity: 1; transition-delay: .12s; }
   .pc:hover .art > img, .pc:hover .art > video { transform: scale(1.03); }
   /* card open: every window shrinks and centres above the story */
-  .pc:hover .dev, .pc:focus-within .dev { transform: translate(calc(((min(100vw, var(--max)) - 2 * var(--pad) - 48px) * .489 - 480px * .84) / 2 - 24px), -20px) scale(.84); }
+  .pc:hover .dev, .pc:focus-within .dev { transform: translate(calc(((min(100vw, var(--max)) - 2 * var(--pad) - 48px) * .489 - 480px * .84) / 2 - 24px), -28px) scale(.84); }
 }
 
 /* ============ FOLD 4: more projects ============ */
 .fold4 { padding-top: 140px; }
 .list { margin-top: 30px; border-top: 1px solid rgba(17,17,17,.16); }
-.row { display: grid; grid-template-columns: 56px 1.3fr 2fr 200px 24px; gap: 20px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid rgba(17,17,17,.16); text-decoration: none; transition: padding .4s var(--ease), background .3s; }
+.row { display: grid; grid-template-columns: 56px 1.5fr 2fr 200px 24px; gap: 20px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid rgba(17,17,17,.16); text-decoration: none; transition: padding .4s var(--ease), background .3s; }
 .row .i { font: 500 14px var(--display); color: var(--muted); }
-.row b { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; }
+.row b { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; text-wrap: balance; }
 .row .d { color: var(--muted); font-size: 15.5px; }
 .row .y { color: var(--muted); font-size: 14px; text-align: right; white-space: nowrap; }
 .row .ar { transition: transform .4s var(--ease); }
@@ -240,6 +241,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
 @media (max-width: 860px) {
   :root { --pad: 18px; }
   .top nav { gap: 16px; font-size: 14px; }
+  .top .name img { height: 34px; margin: -6px 0 -6px -3px; }
   .fold1 { padding-top: 20px; }
   .book { height: 370px; }
   .avatar { height: 340px; }
@@ -247,7 +249,6 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
   .contact .say p { margin-left: auto; margin-right: auto; }
   .contact .links { justify-content: center; }
   .lanyard { width: 270px; margin: 0 auto; }
-  .fold3 .head { flex-direction: column; align-items: start; }
   .cards { flex-direction: column; height: auto; }
   .pc { flex: none; display: flex; flex-direction: column; }
   .pc .art { position: relative; top: 0; height: 340px; margin-top: 60px; }
@@ -266,7 +267,8 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
   .row .y { grid-column: 2; grid-row: 3; text-align: left; }
   .row .ar { grid-column: 3; grid-row: 1; }
   .words { grid-template-columns: 1fr; }
-  .fold3, .fold4, .fold5 { padding-top: 96px; }
+  .fold3 { padding-top: 56px; }
+  .fold4, .fold5 { padding-top: 96px; }
   .peek { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -284,7 +286,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
 
 <div class="wrap">
   <header class="top">
-    <a class="name" href="#">Boyi Yang</a>
+    <a class="name" href="#"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a>
     <nav aria-label="Site"><a href="#work">Work</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
   </header>
 
@@ -316,10 +318,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
 
   <!-- ============ FOLD 3 ============ -->
   <section class="fold3" id="work" aria-labelledby="work-title">
-    <div class="head">
-      <h2 class="h2 reveal" id="work-title">Selected work</h2>
-      <p class="reveal">Four projects, four kinds of problem. Hover a card for the story.</p>
-    </div>
+    <h2 class="sr" id="work-title">Selected work</h2>
     <div class="cards" id="cards"></div>
   </section>
 
@@ -406,13 +405,13 @@ var P = {
 };
 var LIST = [
   ['japan', 'Localization', 'Faster generation without losing the evidence finance relies on.', M + 'Japan/japan-step2-after.jpg'],
-  ['patterns', 'AI strategy', 'Seven AI patterns, demoed in the SuiteWorld 2024 keynote.', M + 'ai-pattern-showcase.jpg'],
-  ['phone', 'Design system', 'The component that touches every record and every country&rsquo;s format.', M + 'Phone%20number/phone-component-design.png', 'Phone number component', '2022–2024', 'case-phone.html'],
-  ['team', 'Leadership', 'Peer review, staffing by expertise, AI practised every two weeks.', M + 'team-systems-flow.jpg'],
-  ['timeworld', 'Consumer', 'A collector&rsquo;s app with 18 luxury watch brands on board.', M + 'TimeWorld/timeworld-showcase.png', 'TimeWorld', '2023', 'case-timeworld.html'],
-  ['pias', 'Aviva Digital', 'Advisor-facing financial planning on tablet and web.', M + 'PIAS/pias-cover-ipad.jpg', 'PIAS', '2018–2019', 'case-pias.html'],
-  ['fox', 'McCann', 'Responsive news site revamp.', M + 'FoxSports/foxsports-wireframes.png', 'Fox Sports Asia', '2017–2018', 'case-foxsports.html'],
-  ['bpi', 'McCann', 'Heuristic review of 16 banking sites, 189 findings.', M + 'BPI/bpi-eg-homepage.jpg', 'BPI heuristic review', '2016–2017', 'case-bpi.html']
+  ['patterns', 'AI strategy', 'Seven AI patterns, demoed in the SuiteWorld 2024 keynote.', M + 'ai-pattern-showcase.jpg', 'AI UX pattern framework for NetSuite'],
+  ['phone', 'Design system', 'The component that touches every record and every country&rsquo;s format.', M + 'Phone%20number/phone-component-design.png', 'Global phone number component', '2022–2024', 'case-phone.html'],
+  ['team', 'Leadership', 'Peer review, staffing by expertise, AI practised every two weeks.', M + 'team-systems-flow.jpg', 'Leading the JAPAC design team'],
+  ['timeworld', 'Consumer', 'Sole designer, end to end. 18 luxury watch brands on board.', M + 'TimeWorld/timeworld-showcase.png', 'TimeWorld watch collectors&rsquo; app', '2023', 'case-timeworld.html'],
+  ['pias', 'Aviva Digital', 'For advisors sitting face to face with clients, on tablet and web.', M + 'PIAS/pias-cover-ipad.jpg', 'PIAS financial planning tool redesign', '2018–2019', 'case-pias.html'],
+  ['fox', 'McCann', 'Responsive news site for every kind of fan. Content consumption up 11%.', M + 'FoxSports/foxsports-wireframes.png', 'Fox Sports Asia website revamp', '2017–2018', 'case-foxsports.html'],
+  ['bpi', 'McCann', '16 sites, 189 findings, and the order to fix them in.', M + 'BPI/bpi-eg-homepage.jpg', 'BPI banking sites heuristic review', '2016–2017', 'case-bpi.html']
 ];
 var FIXED = ['fsm', 'koko', 'ai'];
 var fourth = 'japan';
@@ -494,14 +493,14 @@ render();
 </script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <script type="module">
-import { createBook } from './js/popup-book.js?v=20261124b';
+import { createBook } from './js/popup-book.js?v=20261124e';
 import { SCENES, COVER } from './js/book-scenes.js?v=20261124';
 const el = document.getElementById('book'), cap = document.getElementById('bk-cap'), dots = document.getElementById('bk-dots');
 const stage = document.querySelector('.book-stage'), wrap = document.querySelector('.book-wrap');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try {
   const markOpen = () => { stage.classList.add('open'); wrap.classList.add('open'); };
-  const book = await createBook(el, SCENES, { cover: await COVER(), edgeTarget: document.querySelector('.book-wrap'), autoplay: 5600, hold: !reduce, onOpen: markOpen });
+  const book = await createBook(el, SCENES, { cover: await COVER(), edgeTarget: document.querySelector('.book-wrap'), autoplay: 5600, hold: !reduce, float: 8, floatPeriod: 1.8, onOpen: markOpen });
   dots.innerHTML = SCENES.map(() => '<i></i>').join('');
   let t0 = null;
   const show = (i) => {
@@ -510,7 +509,7 @@ try {
     t0 = setTimeout(() => { cap.textContent = SCENES[i].title; cap.classList.remove('swap'); }, reduce ? 0 : 300);
   };
   show(0); book.onChange(show);
-  if (reduce) markOpen(); else setTimeout(() => book.open(), 3000);
+  if (reduce) markOpen(); else setTimeout(() => book.open(), 1800);
   document.getElementById('bk-prev').onclick = () => book.prev();
   document.getElementById('bk-next').onclick = () => book.next();
 } catch (e) {

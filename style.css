@@ -101,7 +101,7 @@ a:hover { text-decoration-color: currentColor; }
 .logotype a, .logotype-small a { text-decoration: none; }
 
 /* compact header for inner pages */
-.site-header.compact { margin-bottom: 56px; align-items: baseline; }
+.site-header.compact { margin-bottom: 56px; align-items: center; }
 
 .logotype-small {
   font-family: var(--font-display);
@@ -109,6 +109,18 @@ a:hover { text-decoration-color: currentColor; }
   font-style: italic;
   font-size: 28px;
   letter-spacing: -0.01em;
+  line-height: 0;
+}
+
+/* the signature as the site logo; the ink flips to light on the dark theme */
+.logotype-small a { display: block; }
+.logotype-small img { display: block; height: 40px; width: auto; max-width: none; margin: -8px 0 -8px -3px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logotype-small img { filter: invert(1); }
+}
+:root[data-theme="dark"] .logotype-small img { filter: invert(1); }
+@media (max-width: 720px) {
+  .logotype-small img { height: 34px; margin: -6px 0 -6px -3px; }
 }
 
 .site-nav {

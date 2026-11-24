@@ -112,11 +112,22 @@ export async function createBook(el, scenes, opts = {}) {
 
   const LIGHT = new THREE.Vector3(-0.45, 0, 0.9).normalize();
   const held = opts.hold && !reduce;
-  const st = { f: 0, fT: 0, open: held ? 0 : reduce ? 1 : 0.22, openT: held ? 0 : 1, dist: 4 };
+  const st = { f: 0, fT: 0, open: held ? 0 : reduce ? 1 : 0.22, openT: held ? 0 : 1, dist: 4, pop: reduce ? 1 : 0 };
   const STEP = 2 * Math.PI / n;
   const ring = (d) => Math.abs((((d % n) + n + n / 2) % n) - n / 2); // distance round the ring
   const focus = (i) => ease(1 - ring(i - st.f));
   const O = new THREE.Vector3();
+
+  // Height of the creased floor (triangles O-A-C and O-C-B, C raised) above the point p on the ground.
+  function tentHeight(p, A, B, C) {
+    const solve = (U, V) => { // p = u U + v V in the ground plane
+      const det = U.x * V.z - U.z * V.x; if (Math.abs(det) < 1e-9) return null;
+      return [(p.x * V.z - p.z * V.x) / det, (U.x * p.z - U.z * p.x) / det];
+    };
+    let k = solve(A, C); if (k && k[0] >= -1e-6 && k[1] >= -1e-6) return k[1] * C.y;
+    k = solve(C, B); if (k && k[0] >= -1e-6 && k[1] >= -1e-6) return k[0] * C.y;
+    return 0;
+  }
 
   function layout() {
     const phi = fanAngles(n, st.open);
@@ -139,12 +150,14 @@ export async function createBook(el, scenes, opts = {}) {
       const r = focus(i);
       floors[i].mat.uniforms.reveal.value = r;
       floors[i].mat.uniforms.shade.value = 0.9 + 0.1 * r;
-      const opened = (phi[i + 1] - phi[i]) / RIGHT;
-      const stand = ease((opened - 0.8) / 0.18) * ease(r * 1.4);
+      // Cards fold up off the floor the same way every time: on the first opening they wait (st.pop)
+      // until the walls are nearly square, and until the floor lies flat they stand on its surface.
+      const stand = ease(st.pop) * ease(r * 1.4);
       const beta = (phi[i] + phi[i + 1]) / 2;
       cards[i].forEach((c) => {
         c.base.visible = stand > 0.002;
-        c.base.position.copy(A).multiplyScalar(c.at[0]).addScaledVector(B, c.at[1]).setY(0.003 + c.lift * stand);
+        c.base.position.copy(A).multiplyScalar(c.at[0]).addScaledVector(B, c.at[1]);
+        c.base.position.y = 0.003 + tentHeight(c.base.position, A, B, C) + c.lift * stand;
         c.base.rotation.y = Math.PI / 2 - beta;
         c.tilt.rotation.x = -(1 - stand) * RIGHT;
         c.mat.uniforms.reveal.value = r;
@@ -195,19 +208,47 @@ export async function createBook(el, scenes, opts = {}) {
   }
 
   let last = performance.now(), running = true;
+  // While folded, the cover drifts up and down (opts.float px, one rise every opts.floatPeriod s);
+  // the drift fades out as the book opens. --lift on the container lets CSS move the shadow with it.
+  const FLOAT = reduce ? 0 : (opts.float || 0), FLOAT_T = opts.floatPeriod || 1.8, born = performance.now();
+  let lift = -1;
+  function float(now) {
+    const k = 1 - Math.min(1, st.open * 1.6);
+    const y = FLOAT * k * k * (0.5 - 0.5 * Math.cos((now - born) / 1000 * 2 * Math.PI / FLOAT_T));
+    if (Math.abs(y - lift) < 0.05) return;
+    lift = y;
+    renderer.domElement.style.transform = y > 0.05 ? 'translateY(' + (-y).toFixed(2) + 'px)' : '';
+    el.style.setProperty('--lift', y.toFixed(2));
+  }
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     st.f += (st.fT - st.f) * (reduce ? 1 : 1 - Math.exp(-dt * 4.5));
     st.open += (st.openT - st.open) * (reduce ? 1 : 1 - Math.exp(-dt * 2.4));
+    if (FLOAT) float(now);
+    if (st.pop < 1 && st.open > 0.95) st.pop = Math.min(1, st.pop + dt / 0.75);
     layout(); renderer.render(scene, camera);
     if (st.open > 0.9) edgeMark();
     if (running) requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  // Off screen (or in a hidden tab) the frames stop, so the autoplay stops too: otherwise it keeps
+  // queuing turns, and on return the book would spin through all of them to catch up.
+  function wake() {
+    st.f = st.fT - clamp(st.fT - st.f, -1, 1); // never more than one turn behind
+    last = performance.now(); requestAnimationFrame(tick);
+  }
+  let inView = true;
   new IntersectionObserver(([e]) => {
-    const was = running; running = e.isIntersecting;
-    if (running && !was) { last = performance.now(); requestAnimationFrame(tick); }
+    inView = e.isIntersecting;
+    const was = running; running = inView && !document.hidden;
+    if (running && !was) wake();
+    running ? resumeAuto() : pauseAuto();
   }).observe(el);
+  document.addEventListener('visibilitychange', () => {
+    const was = running; running = inView && !document.hidden;
+    if (running && !was) wake();
+    running ? resumeAuto() : pauseAuto();
+  });
 
   // controls
   let pos = 0; // counts every turn, so the book can go round in either direction forever
@@ -218,10 +259,12 @@ export async function createBook(el, scenes, opts = {}) {
     if (fromUser) stopAuto();
     listeners.forEach((fn) => fn(index()));
   }
-  let auto = null;
-  function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+  let auto = null, autoOn = false; // autoOn: should advance by itself (off once the visitor takes over)
+  function pauseAuto() { if (auto) { clearInterval(auto); auto = null; } }
+  function resumeAuto() { if (autoOn && !auto && running) auto = setInterval(() => go(pos + 1), opts.autoplay); }
+  function stopAuto() { autoOn = false; pauseAuto(); }
+  function startAuto() { if (!reduce && opts.autoplay) { autoOn = true; resumeAuto(); } }
   function openBook() { if (st.openT >= 1) return; st.openT = 1; startAuto(); if (opts.onOpen) opts.onOpen(); }
-  const startAuto = () => { if (!reduce && opts.autoplay && !auto) auto = setInterval(() => go(pos + 1), opts.autoplay); };
   if (!opts.hold) startAuto();
 
   const cv = renderer.domElement;

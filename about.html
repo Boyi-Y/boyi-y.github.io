@@ -1,108 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Boyi Yang</title>
-  <meta name="description" content="About Boyi Yang: product management → UX → design leadership — and how I use AI.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261101a">
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.dataset.theme = saved;
-    })();
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<title>About · Boyi Yang</title>
+<meta name="description" content="About Boyi Yang: design leader in Singapore, originally from Shanghai. Experience, education, strengths, languages and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f0e6; --ink: #111111; --muted: #6d6c68; --card: #fffcf7; --line: rgba(17,17,17,0.12);
+  --accent: #b4531f; --navy: #283569;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  --max: 1240px; --pad: 40px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 18.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+img { display: block; max-width: 100%; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 36px; }
+.top .name { display: block; line-height: 0; }
+.top .name img { height: 40px; width: auto; max-width: none; margin: -8px 0 -8px -3px; }
+.top nav { display: flex; gap: 26px; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+/* the sheet: portrait and hello on the left, the facts in two columns on the right */
+.sheet { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 72px; padding: 80px 0 40px; }
+.me { align-self: start; position: sticky; top: 40px; }
+.portrait { background: #fff; padding: 12px 12px 0; box-shadow: 0 22px 34px -18px rgba(60,40,20,.45), 0 1px 2px rgba(0,0,0,.08); rotate: -2deg; width: 74%; margin: 0 auto; }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+.portrait figcaption { font: italic 400 15px/1 var(--serif); color: #55524a; text-align: center; padding: 12px 0 14px; }
+.hi { margin-top: 44px; font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
+.me p { margin-top: 14px; font-size: 19px; }
+.me p + p { margin-top: 10px; color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 56px; align-content: start; }
+.facts section { min-width: 0; }
+.facts h2 { display: flex; align-items: center; gap: 12px; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 22px; }
+.facts h2 svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+.span2 { grid-column: span 2; }
+
+.tl { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.tl li { padding: 14px 0 16px; border-top: 1px solid var(--line); }
+.tl .y { font-size: 15px; color: var(--muted); font-variant-numeric: lining-nums; }
+.tl b { display: block; font-weight: 500; font-size: 21px; line-height: 1.2; margin-top: 4px; }
+.tl .o { color: var(--accent); font-size: 17px; }
+
+.list { list-style: none; }
+.list li { padding: 12px 0 14px; border-top: 1px solid var(--line); }
+.list b { display: block; font-weight: 500; font-size: 20px; line-height: 1.25; }
+.list span { color: var(--accent); font-size: 16.5px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.chips li { border: 1px solid rgba(17,17,17,.18); border-radius: 999px; padding: 5px 14px; font-size: 16.5px; background: rgba(255,255,255,.4); }
+
+.tools { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
+.tools li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2; text-align: center; color: #2b2a27; }
+.tools i { width: 62px; height: 62px; border-radius: 16px; background: var(--card); box-shadow: 0 8px 16px -10px rgba(60,40,20,.45), inset 0 0 0 1px rgba(17,17,17,.06); position: relative; }
+.tools i::after { content: ""; position: absolute; inset: 16px; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.contact a { text-decoration: none; border-bottom: 1px solid rgba(17,17,17,.25); }
+.contact a:hover { border-color: var(--ink); }
+
+/* outside work: photos pegged to a washing line; on narrow screens the line breaks into shorter lines */
+.outside { padding: 64px 0 24px; }
+.outside h2 { display: flex; align-items: center; gap: 12px; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
+.outside h2 svg { width: 18px; height: 18px; color: var(--accent); }
+.outside > p { margin-top: 14px; max-width: 46ch; color: #2b2a27; }
+.line { position: relative; margin-top: 36px; }
+.rope { position: absolute; left: 0; overflow: visible; pointer-events: none; }
+.rope path { fill: none; stroke: #8a857a; stroke-width: 1.5; }
+.print { position: absolute; margin: 0; padding: 8px 8px 0; background: #fff; translate: -50% 0; box-shadow: 0 14px 22px -12px rgba(30,25,15,.45), 0 1px 2px rgba(0,0,0,.08); transform-origin: 50% -6px; rotate: var(--r); animation: sway var(--d) ease-in-out infinite alternate; transition: scale .35s ease; }
+.print img { width: 100%; height: auto; cursor: zoom-in; }
+.print figcaption { font: italic 400 15px/1 var(--serif); color: #55524a; text-align: center; padding: 10px 0 11px; }
+.print:hover { animation-play-state: paused; scale: 1.05; z-index: 2; }
+/* a print with a clip: the photo stays as the still, the clip fades in over it while the pointer rests there */
+.shot { position: relative; display: block; cursor: zoom-in; }
+.shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.shot::after { content: ""; position: absolute; right: 7px; bottom: 7px; width: 22px; height: 22px; border-radius: 50%; background: rgba(20,18,14,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath fill='%23fff' d='M8.5 6.5v9l7-4.5z'/%3E%3C/svg%3E") center / contain no-repeat; transition: opacity .3s ease; pointer-events: none; }
+.print.playing .shot video { opacity: 1; }
+.print.playing .shot::after { opacity: 0; }
+.peg { position: absolute; left: 50%; top: -18px; width: 9px; height: 30px; margin-left: -4.5px; border-radius: 2px; background: linear-gradient(90deg, #c9a274, #e2c49c 45%, #b88f5f); box-shadow: 0 2px 3px rgba(0,0,0,.2); z-index: 1; }
+.peg::after { content: ""; position: absolute; left: -2px; right: -2px; top: 12px; height: 4px; border-radius: 2px; background: #8c8c90; }
+@keyframes sway { from { rotate: calc(var(--r) - 1.6deg); } to { rotate: calc(var(--r) + 1.6deg); } }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(20,18,14,.86); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox img, .lightbox video { max-width: 100%; max-height: 100%; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.lightbox video { width: min(960px, 100%); height: auto; background: #000; }
+
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 48px 0 48px; }
+footer a { text-decoration: none; }
+
+@media (max-width: 1000px) {
+  .sheet { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; }
+  .me { position: static; max-width: 460px; }
+}
+@media (max-width: 720px) {
+  :root { --pad: 20px; }
+  .top nav { gap: 16px; font-size: 14px; }
+  .top .name img { height: 34px; margin: -6px 0 -6px -3px; }
+  .facts { grid-template-columns: 1fr; gap: 44px; }
+  .span2 { grid-column: auto; }
+  .tl { grid-template-columns: 1fr; }
+  .facts h2, .outside h2, .hi { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .print { animation: none; } }
+</style>
 </head>
 <body>
-  <main>
-    <header class="site-header compact">
-      <p class="logotype-small"><a href="index.html">Boyi Yang</a></p>
-      <nav class="site-nav" aria-label="Site">
-        <div class="nav-group">
-          <a href="index.html#work">Work</a>
-          <a href="about.html" aria-current="page">About</a>
-          <a href="about.html#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.9 5.6 4.4 9.1 10 10-5.6.9-9.1 4.4-10 10-.9-5.6-4.4-9.1-10-10C5.6 9.1 9.1 5.6 10 0z"/></symbol></svg>
 
-    <div class="case-head">
-      <p class="eyebrow">About</p>
-      <p class="sub">I&rsquo;m Boyi — a design leader in Singapore, originally from
-      Shanghai. Most recently, I led the JAPAC UX team at Oracle NetSuite.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a>
+    <nav aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" aria-current="page">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+    <div class="sheet">
+      <div class="me">
+        <figure class="portrait"><img src="media/About/boyi-portrait.jpg" alt="Boyi Yang, smiling, in gold-rimmed glasses and a cream shirt with a brown scarf." width="823" height="840"><figcaption>Singapore, by way of Shanghai</figcaption></figure>
+        <h1 class="hi">Hi, I&rsquo;m Boyi</h1>
+        <p>A design leader in Singapore, originally from Shanghai. I design complex products that stay clear in every market they enter.</p>
+        <p>14 years across product management and design, most recently leading the JAPAC UX team at Oracle NetSuite.</p>
+      </div>
+
+      <div class="facts">
+        <section class="span2" aria-labelledby="h-exp">
+          <h2 id="h-exp"><svg aria-hidden="true"><use href="#star"/></svg>Experience</h2>
+          <ol class="tl">
+            <li><span class="y">2022 – now</span><b>Freelance product designer</b><span class="o">Kokorolab, TimeWorld and other projects</span></li>
+            <li><span class="y">2019 – 2026</span><b>UX Manager</b><span class="o">Oracle NetSuite</span></li>
+            <li><span class="y">2018 – 2019</span><b>Senior UX/UI Designer</b><span class="o">Aviva Digital</span></li>
+            <li><span class="y">2015 – 2018</span><b>UX/UI Designer</b><span class="o">MRM//McCann</span></li>
+            <li><span class="y">2012 – 2015</span><b>Senior Product Manager</b><span class="o">Mozat</span></li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="h-tools">
+          <h2 id="h-tools"><svg aria-hidden="true"><use href="#star"/></svg>Tools</h2>
+          <ul class="tools"><li><i style="--c:#F24E1E;--m:url(media/About/tools/figma.svg)"></i>Figma</li><li><i style="--c:#D97757;--m:url(media/About/tools/claude.svg)"></i>Claude</li><li><i style="--c:#111111;--m:url(media/About/tools/openai.svg)"></i>ChatGPT · Codex</li><li><i style="--c:#0052CC;--m:url(media/About/tools/jira.svg)"></i>Jira</li><li><i style="--c:#7B5CFF;--m:url(media/About/tools/adobeaftereffects.svg)"></i>After Effects</li><li><i style="--c:#E87A00;--m:url(media/About/tools/adobeillustrator.svg)"></i>Illustrator</li><li><i style="--c:#1E8FE0;--m:url(media/About/tools/adobephotoshop.svg)"></i>Photoshop</li></ul>
+        </section>
+
+        <section aria-labelledby="h-lang">
+          <h2 id="h-lang"><svg aria-hidden="true"><use href="#star"/></svg>Languages</h2>
+          <ul class="list">
+            <li><b>Mandarin</b><span>Native</span></li>
+            <li><b>English</b><span>Working language</span></li>
+          </ul>
+        </section>
+
+        <section class="span2 contact" id="contact" aria-labelledby="h-con">
+          <h2 id="h-con"><svg aria-hidden="true"><use href="#star"/></svg>Contact</h2>
+          <ul class="list">
+            <li><b>Email</b><span><a href="mailto:yang.boyi@outlook.com">yang.boyi@outlook.com</a></span></li>
+            <li><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">linkedin.com/in/yangboyi</a></span></li>
+            <li><b>Instagram</b><span><a href="https://www.instagram.com/yang_boyi" target="_blank" rel="noopener">instagram.com/yang_boyi</a></span></li>
+          </ul>
+        </section>
+      </div>
     </div>
 
-    <article class="prose">
-      <p class="lead">My path into design ran through product: I started
-      my career as a product manager, shipping consumer apps used by a
-      million people. Along the way I discovered that what I really loved
-      was UX design itself — so I moved to an agency, where I could work
-      across many kinds of projects: sports media, hospitality, financial
-      services.</p>
-
-      <p>In recent years my work has been mostly B2B, and its rhythm is
-      very different from consumer products. In enterprise software the
-      user is a professional in the middle of a working day: success is
-      measured in accuracy, efficiency, and trust rather than engagement;
-      a single workflow can cross many roles; and the person who buys the
-      product is rarely the person who uses it. Designing well here means
-      understanding the domain deeply before touching a screen. Along that
-      journey, my PM foundation kept paying off — I don&rsquo;t need business
-      impact translated for me; revenue, retention, and roadmaps are my
-      first language. And because I see a project horizontally, I know
-      when to insist and when to compromise — a way of partnering with
-      product teams that sets me apart from most designers. Enterprise
-      work alone has never satisfied my appetite for design, though:
-      from time to time I take on consumer side projects —
-      <a href="case-kokorolab.html">Kokorolab</a> and
-      <a href="case-timeworld.html">TimeWorld</a> in this portfolio are
-      two of them.</p>
-
-      <p>As my experience grew, I moved into management — design lead,
-      then UX manager — and learned a different craft: people skills, and
-      how to empower a high-performing design team (that story is
-      <a href="case-team.html">a case study of its own</a>). Now AI is
-      changing how design teams work, and I lead that change hands-on: I
-      use AI daily for research synthesis, prototyping, and building —
-      Claude, Codex, and vibe-design workflows. This site is the proof: I
-      designed and built it with AI assistance, end to end.</p>
-
-      <h2>Outside work</h2>
-      <p>I&rsquo;m passionate about exploring the world. I skydive and scuba
-      dive — up there and down there I focus completely, and feel most
-      connected to the world. I play the violin and tennis, and travel
-      whenever I can. I like things that demand full attention.</p>
-
-      <div class="figure portrait zoom">
-        <img src="media/Aboutme.jpg" alt="A collage of Boyi's life outside work: performing on the violin at a recital, a tennis racket on a court, skydiving high above the coastline, and scuba diving — once alongside a sea turtle over a coral reef.">
+    <section class="outside" aria-labelledby="h-out">
+      <h2 id="h-out"><svg aria-hidden="true"><use href="#star"/></svg>Outside work</h2>
+      <p>I skydive and scuba dive, play the violin and tennis, and travel whenever I can. I like things that demand full attention.</p>
+      <div class="line" id="line">
+        <figure class="print" data-w="170" data-a="1.29" style="--r:-3deg;--d:5.2s;animation-delay:0s"><i class="peg"></i><img src="media/About/violin.jpg" alt="Boyi performing on the violin at a recital, beside a grand piano." width="822" height="637" loading="lazy"><figcaption>Recital night</figcaption></figure>
+        <figure class="print" data-w="110" data-a="0.703" style="--r:2.5deg;--d:4.6s;animation-delay:-1.3s"><i class="peg"></i><img src="media/About/tennis.jpg" alt="A tennis racket with a pink grip and a pink ball on a blue court." width="448" height="637" loading="lazy"><figcaption>Tennis</figcaption></figure>
+        <figure class="print" data-w="250" data-a="2.158" style="--r:-1.5deg;--d:5.8s;animation-delay:-2.6s"><i class="peg"></i><span class="shot"><img src="media/About/skydive.jpg" alt="Boyi skydiving in free fall, high above the coastline and clouds." width="900" height="417" loading="lazy"><video src="media/About/skydive.mp4" muted loop playsinline preload="none" aria-label="Short clip: Boyi climbs out of the aircraft door and jumps."></video></span><figcaption>Free fall</figcaption></figure>
+        <figure class="print" data-w="150" data-a="0.952" style="--r:3deg;--d:4.9s;animation-delay:-3.9s"><i class="peg"></i><img src="media/About/turtle.jpg" alt="Scuba diving alongside a sea turtle over a coral reef." width="637" height="669" loading="lazy"><figcaption>With a turtle</figcaption></figure>
+        <figure class="print" data-w="150" data-a="1.039" style="--r:-2.5deg;--d:5.4s;animation-delay:-5.2s"><i class="peg"></i><img src="media/About/cat.jpg" alt="Boyi holding a Bengal cat up to the camera, the cat looking up wide-eyed." width="900" height="866" loading="lazy"><figcaption>Me and my cat</figcaption></figure>
       </div>
-
-      <h2 id="contact">Contact</h2>
-      <p>
-        <a href="mailto:byang03@gmail.com">byang03@gmail.com</a><br>
-        <a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">linkedin.com/in/yangboyi</a><br>
-        <a href="https://www.instagram.com/yang_boyi" target="_blank" rel="noopener">instagram.com/yang_boyi</a>
-      </p>
-    </article>
-
-    <nav class="case-nav" aria-label="Site">
-      <a href="earlier-work.html"><span class="dir">Previous</span>Earlier work</a>
-      <a class="next" href="index.html#work"><span class="dir">Back</span>All work</a>
-    </nav>
-
-    <footer class="site-footer">
-      <p>© <span id="year"></span> Boyi Yang</p>
-      <div class="foot-links">
-        <a href="mailto:byang03@gmail.com">byang03@gmail.com</a>
-        <a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </footer>
+    </section>
   </main>
 
-  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
-  <script src="script.js?v=20261101a"></script>
+  <footer>© 2026 Boyi Yang · Singapore · <a href="mailto:yang.boyi@outlook.com">yang.boyi@outlook.com</a></footer>
+</div>
+
+<script>
+// Hang the photos: as many on one rope as fit the width, the rest on the next rope down.
+(function () {
+  var line = document.getElementById('line');
+  var prints = [].slice.call(line.querySelectorAll('.print'));
+  var NS = 'http://www.w3.org/2000/svg';
+  function hang() {
+    [].slice.call(line.querySelectorAll('.rope')).forEach(function (r) { r.remove(); });
+    var W = line.clientWidth, gap = 28, scale = Math.min(1, W / 420);
+    var rows = [], row = [], used = 0;
+    prints.forEach(function (p) {
+      var w = Math.round(+p.dataset.w * scale) + 16;
+      if (row.length && used + gap + w > W - 16) { rows.push(row); row = []; used = 0; }
+      used += (row.length ? gap : 0) + w; row.push({ el: p, w: w });
+    });
+    rows.push(row);
+    var top = 0;
+    rows.forEach(function (r) {
+      var total = r.reduce(function (s, it) { return s + it.w; }, 0);
+      var space = (W - total) / (r.length + 1), sag = Math.min(30, 12 + W * 0.016);
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'rope'); svg.setAttribute('width', W); svg.setAttribute('height', 60);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' 60'); svg.style.top = top + 'px'; svg.setAttribute('aria-hidden', 'true');
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M0 6 Q' + W / 2 + ' ' + (6 + 2 * sag) + ' ' + W + ' 6');
+      svg.appendChild(path); line.appendChild(svg);
+      var x = space, tallest = 0;
+      r.forEach(function (it) {
+        var cx = x + it.w / 2, u = cx / W, ry = 6 + 4 * sag * u * (1 - u);
+        var h = (it.w - 16) / +it.el.dataset.a + 8 + 36;
+        it.el.style.width = it.w + 'px'; it.el.style.left = cx + 'px'; it.el.style.top = (top + ry - 4) + 'px';
+        tallest = Math.max(tallest, ry + h); x += it.w + space;
+      });
+      top += tallest + 40;
+    });
+    line.style.height = (top - 10) + 'px';
+  }
+  hang();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(hang, 80); });
+  // a print with a clip plays it while the pointer rests there (mouse only; touch gets it in the large view)
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  [].slice.call(line.querySelectorAll('.print video')).forEach(function (v) {
+    var fig = v.closest('.print');
+    fig.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || calm.matches) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    fig.addEventListener('pointerleave', function () { fig.classList.remove('playing'); v.pause(); v.currentTime = 0; });
+    v.addEventListener('playing', function () { if (fig.matches(':hover')) fig.classList.add('playing'); });
+  });
+  // click a photo to see it large; a print with a clip shows the clip
+  line.addEventListener('click', function (e) {
+    var img = e.target.closest('.print img'); if (!img) return;
+    var clip = img.parentNode.querySelector('video');
+    var o = document.createElement('div'); o.className = 'lightbox';
+    var big;
+    if (clip) {
+      big = document.createElement('video'); big.src = clip.currentSrc || clip.src; big.poster = img.src;
+      big.muted = true; big.loop = true; big.playsInline = true; big.setAttribute('playsinline', '');
+      big.setAttribute('aria-label', clip.getAttribute('aria-label') || img.alt);
+      if (calm.matches) { big.controls = true; big.addEventListener('click', function (ev) { ev.stopPropagation(); }); } else big.autoplay = true;
+    } else { big = document.createElement('img'); big.src = img.src; big.alt = img.alt; }
+    o.appendChild(big);
+    document.body.appendChild(o); document.body.style.overflow = 'hidden';
+    function close() { o.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', key); }
+    function key(ev) { if (ev.key === 'Escape') close(); }
+    o.addEventListener('click', close); document.addEventListener('keydown', key);
+  });
+})();
+</script>
 </body>
 </html>
