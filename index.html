@@ -1,226 +1,523 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="serif">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boyi Yang — UX Design Leader</title>
-  <meta name="description" content="Boyi Yang — design leader for enterprise AI. Most recently UX Manager at Oracle NetSuite, 14+ years across enterprise SaaS, AI, and mobile.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261101a">
-  <script>
-    (function () {
-      const saved = localStorage.getItem('theme');
-      if (saved) document.documentElement.dataset.theme = saved;
-    })();
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boyi Yang · Design leader</title>
+<meta name="description" content="Boyi Yang, design leader in Singapore. Localization for Japan and Asia-Pacific, AI products and service design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f0e6;
+  --ink: #111111;
+  --muted: #6d6c68;
+  --card: #fffcf7;
+  --line: rgba(17,17,17,0.09);
+  --accent: #b4531f;
+  --display: "EB Garamond", Garamond, Georgia, serif;
+  --body: "EB Garamond", Garamond, Georgia, serif;
+  --max: 1240px;
+  --pad: 40px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+img, video { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.kicker { font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.03em; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; }
+
+/* ============ FOLD 1 ============ */
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 36px; }
+.top .name { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; text-decoration: none; }
+.top nav { display: flex; gap: 26px; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+.fold1 { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0 0; }
+/* the video background matches the page; darken blending drops it even when a browser renders it a shade lighter, and the edge fade covers the rest */
+.avatar { height: min(420px, 46vh); aspect-ratio: 638 / 860; }
+.avatar video { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: darken;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 3%, #000 97%, transparent); mask-composite: intersect; }
+.fold1 h1 { text-wrap: balance; font-family: var(--display); font-weight: 400; letter-spacing: -0.035em; font-size: clamp(36px, 4.6vw, 66px); line-height: 1.06; max-width: 18em; margin-top: 56px; }
+.fold1 h1 em { font-style: normal; }
+/* EB Garamond, applied to the big headings only; UI labels stay in the grotesk */
+.serif { --serif: "EB Garamond", Garamond, Georgia, serif; }
+.serif .fold1 h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(32px, 3.7vw, 50px); line-height: 1.16; max-width: 21em; }
+.fold1 h1 .hl-b { color: var(--muted); opacity: 0; animation: rise .8s var(--ease) .9s forwards; display: inline; }
+.serif .fold1 h1 em { font-style: italic; }
+.serif .h2, .serif .contact h2 { font-family: var(--serif); letter-spacing: -0.012em; font-size: clamp(44px, 5vw, 70px); }
+.serif .contact h2 { font-size: clamp(60px, 10vw, 140px); }
+.strengths { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 40px auto 0; padding: 0; max-width: 760px; }
+.strengths li { font-size: 16.5px; line-height: 1; padding: 9px 15px 10px; border: 1px solid rgba(17,17,17,.16); border-radius: 999px; white-space: nowrap; }
+.contact .say .meta { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: none; }
+.meta span { white-space: nowrap; }
+.meta span + span::before { content: "·"; margin: 0 10px 0 4px; color: rgba(17,17,17,.3); }
+@media (max-width: 760px) { .fold1 h1, .serif .fold1 h1 { font-size: 28px; margin-top: 36px; } .strengths li { font-size: 15px; padding: 8px 12px 9px; } .meta { line-height: 1.6; } .meta span { display: block; } .meta span + span::before { content: none; } }
+.serif .pc h3 { font-family: var(--serif); font-weight: 500; font-size: 27px; letter-spacing: -0.005em; }
+.fold1 h1 #hl-a .w { display: inline-block; opacity: 0; transform: translateY(0.3em); animation: rise .8s var(--ease) forwards; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+
+/* ============ badge (now the contact card) ============ */
+.lanyard { position: relative; height: 520px; transform-origin: 50% 0; animation: swing 5s ease-in-out infinite; cursor: pointer; }
+.lanyard.tug { animation: tug 1.6s cubic-bezier(.3,1.4,.5,1); }
+@keyframes swing { 0%,100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
+@keyframes tug { 0% { rotate: 0deg; } 20% { rotate: 14deg; } 45% { rotate: -9deg; } 70% { rotate: 4deg; } 100% { rotate: 0deg; } }
+.strap { position: absolute; left: 50%; top: -200px; width: 30px; height: 340px; margin-left: -15px; background: linear-gradient(90deg, #1d1d1d, #3a3a3a 45%, #161616); border-radius: 3px; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.strap::after { content: "BOYI YANG · SINGAPORE · BOYI YANG · SINGAPORE · BOYI YANG · "; position: absolute; inset: 0; writing-mode: vertical-rl; font: 700 9px/30px var(--display); letter-spacing: .22em; color: #8a8a86; overflow: hidden; text-align: center; }
+.clip { position: absolute; left: 50%; top: 132px; width: 36px; height: 30px; margin-left: -18px; border-radius: 6px; background: linear-gradient(#e2e2e0, #a9a9a6); box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(0,0,0,.2); z-index: 2; }
+.sleeve { position: absolute; left: 50%; top: 154px; width: 250px; margin-left: -125px; padding: 16px 16px 18px; background: rgba(255,255,255,.6); border: 1px solid rgba(0,0,0,.07); border-radius: 16px; box-shadow: 0 26px 44px -24px rgba(60,40,20,.4), inset 0 0 0 4px rgba(255,255,255,.75); }
+.sleeve::before { content: ""; position: absolute; top: 9px; left: 50%; width: 54px; height: 8px; margin-left: -27px; border-radius: 6px; background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.2); }
+.sleeve img { width: 100%; aspect-ratio: 3 / 3.3; object-fit: cover; object-position: 50% 18%; border-radius: 8px; margin-top: 10px; }
+.sleeve .id { display: flex; justify-content: space-between; align-items: end; margin-top: 14px; }
+.sleeve .id b { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.1; display: block; }
+.sleeve .id span { font-size: 12.5px; color: var(--muted); }
+.sleeve .bars { width: 56px; height: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px); opacity: .8; }
+
+/* ============ hero pop-up book ============ */
+.book-wrap { width: min(680px, 100%); }
+.book { width: 100%; height: min(470px, 54vh); outline: none; border-radius: 16px; }
+.book:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.book canvas { display: block; }
+.book-stage { position: relative; }
+.book-ui { opacity: 0; transition: opacity .5s ease .6s; }
+.book-wrap.open .book-ui { opacity: 1; }
+.book-fallback { width: 280px; margin: 0 auto; }
+.book-ui { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 4px; }
+.book-ui button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(40,53,105,.22); background: transparent; color: #283569; font: 500 16px var(--display); cursor: pointer; transition: transform .2s, background .2s; }
+.book-ui button:hover { transform: scale(1.06); background: #fff; }
+.bk-mid { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 1 380px; min-width: 0; text-align: center; }
+#bk-cap { font: 500 19px/1.1 "Caveat", "Segoe Print", cursive; color: #283569; transition: opacity .35s; }
+@media (min-width: 761px) {
+  .book-wrap { position: relative; }
+  #bk-cap { position: absolute; left: var(--edge-x, 70%); top: var(--edge-y, 86%); transform: translate(-50%, -50%) rotate(var(--edge-a, -30deg)); white-space: nowrap; pointer-events: none; }
+}
+#bk-cap.swap { opacity: 0; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(17,17,17,.2); transition: background .3s, width .3s; }
+.dots i.on { background: #283569; width: 16px; border-radius: 3px; }
+
+/* ============ FOLD 3: four vertical cards ============ */
+.fold3 { padding-top: 140px; }
+.fold3 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+.fold3 .head p { color: var(--muted); max-width: 36ch; font-size: 16px; }
+.cards { display: flex; gap: 16px; height: 620px; }
+.pc { position: relative; flex: 1 1 0; min-width: 0; border-radius: 22px; overflow: hidden; text-decoration: none; background: var(--c); transition: flex-grow .7s var(--ease); isolation: isolate; }
+.pc .art { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; transition: transform .7s var(--ease), opacity .5s; }
+.pc .art img, .pc .art video { transition: transform .7s var(--ease); }
+/* Every card uses one device: the same browser window, same size, same place. Extras (a phone, a lens) sit inside it and move with it */
+.pc .dev { position: absolute; left: 24px; top: 36px; width: 480px; transform-origin: 0 0; transition: transform .7s var(--ease); }
+.pc .browser { position: relative; padding-top: 22px; border-radius: 12px; overflow: hidden; background: #202022; box-shadow: 0 28px 50px -24px rgba(0,0,0,.5); }
+.pc .browser > i { position: absolute; left: 12px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: #ff5f57; box-shadow: 12px 0 #febc2e, 24px 0 #28c840; }
+.pc .browser img { display: block; width: 100%; }
+.pc .browser > img, .pc .scr16 { aspect-ratio: 16 / 10; }
+.pc .browser > img { object-fit: cover; object-position: left top; }
+.pc .scr16 { position: relative; }
+.pc .scr16 > img { height: 100%; }
+.pc:has(.dev) .body { background: none; }
+/* Kokorolab hero, rebuilt: positions are percentages of the 1440 x 900 capture; one picture every 6 s */
+.pc .koko { position: relative; aspect-ratio: 1440 / 900; container-type: inline-size; overflow: hidden; }
+.pc .browser .koko img { position: absolute; display: block; }
+.pc .koko .kbase { inset: 0; width: 100%; height: 100%; }
+.pc .koko .kbig { position: absolute; left: 51.11%; top: 12%; width: 44.44%; height: 75.11%; border-radius: 1.1cqw; overflow: hidden; background: #ddd; }
+.pc .koko .ks { position: absolute; inset: 0; opacity: 0; animation: k-slide 24s linear infinite; }
+.pc .browser .koko .ks img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc .koko .ks .kb { animation: k-wipe 24s var(--ease) infinite; }
+.pc .koko .kl { position: absolute; top: 0; bottom: 0; left: 100%; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.25); opacity: 0; animation: k-line 24s var(--ease) infinite; }
+.pc .koko .kl::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3.2cqw; height: 3.2cqw; margin: -1.6cqw; border-radius: 50%; background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1.5px #fff; backdrop-filter: blur(3px); }
+.pc .koko .kt { position: absolute; width: 7.36%; height: 11.89%; border-radius: .85cqw; overflow: hidden; animation: k-thumb 24s var(--ease) infinite; }
+.pc .browser .koko .kt img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@keyframes k-slide { 0% { opacity: 0; } 2%, 25% { opacity: 1; } 27%, 100% { opacity: 0; } }
+@keyframes k-wipe { 0%, 6% { clip-path: inset(0 0 0 0); } 18%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes k-line { 0%, 6% { left: 100%; opacity: 0; } 7%, 17% { opacity: 1; } 18%, 100% { left: 0%; opacity: 0; } }
+@keyframes k-thumb { 0%, 27%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(247,205,70,0); } 3%, 24% { transform: scale(1.08); box-shadow: 0 0 0 .3cqw #f7cd46, 0 .6cqw 1.6cqw rgba(240,170,40,.45); } }
+@media (prefers-reduced-motion: reduce) { .pc .koko .ks, .pc .koko .kb, .pc .koko .kl, .pc .koko .kt { animation: none; } .pc .koko .ks:first-child { opacity: 1; } }
+/* Japan card: the whole page as a small prototype; its two tabs are clickable, and it demos itself until clicked */
+.pc .jp { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: #fff; }
+.pc .browser .jp img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc .jp .j2 { opacity: 0; transition: opacity .35s ease; }
+.pc .jp[data-tab="history"] .j2 { opacity: 1; }
+.pc .jp .hs { position: absolute; top: 18.77%; height: 3.96%; width: 7.4%; border-radius: 4px; cursor: pointer; transition: background .2s, box-shadow .2s; }
+.pc .jp .hs[data-tab="criteria"] { left: .7%; }
+.pc .jp .hs[data-tab="history"] { left: 8.7%; }
+.pc .jp .hs:hover { background: rgba(40,53,105,.08); box-shadow: inset 0 0 0 1.5px rgba(40,53,105,.4); }
+.pc .jp .jtap { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: rgba(40,53,105,.4); opacity: 0; pointer-events: none; }
+.pc .jp .jtap.go { animation: jp-tap .7s ease-out; }
+@keyframes jp-tap { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+/* Text Enhance card: the sales order, a lens over Item Description plays the feature */
+.pc .mag { position: absolute; left: 50%; top: 34.6%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.pc .mag > i { position: absolute; left: 50%; top: 50%; width: 8%; height: 98%; margin-left: -4%; border-radius: 0 0 9px 9px / 0 0 12px 12px; background: linear-gradient(90deg, #45454c, #1d1d21 55%, #303036); transform: rotate(42deg); transform-origin: 50% 0; box-shadow: 0 10px 16px -6px rgba(30,30,40,.4); }
+.pc .lens { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #fdfdf8; box-shadow: 0 0 0 5px #26262a, 0 0 0 6.5px #5a5a60, 0 18px 30px -8px rgba(30,30,40,.45); }
+.pc .lens video { position: absolute; left: -32%; top: -5.5%; width: 163.6%; max-width: none; display: block; }
+.pc .lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.4), rgba(255,255,255,0) 30%); box-shadow: inset 0 0 14px rgba(0,0,0,.16); pointer-events: none; }
+/* FSM card: the dispatcher's board with the technician's phone in front */
+.pc .handset { position: absolute; left: 18%; top: 10%; width: 25%; padding: 5px; border-radius: 27px; background: #141416; box-shadow: inset 0 0 0 1.5px #4a4a50, 0 26px 34px -14px rgba(40,20,10,.5); }
+.pc .handset .scr { position: relative; aspect-ratio: 375 / 856; border-radius: 22px; overflow: hidden; background: #f1efe9; }
+.pc .handset img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* a tap on the first job pushes the job view in, then it goes back: loops while the page is open */
+.pc .handset .s-list { animation: fsm-list 7s var(--ease) infinite; }
+.pc .handset .s-detail { transform: translateX(100%); box-shadow: -8px 0 18px rgba(0,0,0,.12); animation: fsm-detail 7s var(--ease) infinite; }
+.pc .handset .tap { position: absolute; left: 42%; top: 33%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: rgba(40,53,105,.35); opacity: 0; animation: fsm-tap 7s ease-out infinite; }
+@keyframes fsm-tap { 0%, 22% { opacity: 0; transform: scale(.4); } 26% { opacity: 1; transform: scale(1); } 32%, 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes fsm-detail { 0%, 30% { transform: translateX(100%); } 38%, 82% { transform: translateX(0); } 90%, 100% { transform: translateX(100%); } }
+@keyframes fsm-list { 0%, 30% { transform: none; filter: none; } 38%, 82% { transform: translateX(-28%); filter: brightness(.9); } 90%, 100% { transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .pc .handset .s-list, .pc .handset .s-detail, .pc .handset .tap { animation: none; } }
+.pc .tag { position: absolute; top: 18px; left: 18px; z-index: 2; background: rgba(255,255,255,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 12px; font: 500 13px var(--display); white-space: nowrap; }
+.pc .n { position: absolute; top: 18px; right: 20px; z-index: 2; font: 500 14px var(--display); color: rgba(17,17,17,.55); }
+.pc .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 22px 22px; z-index: 2; background: linear-gradient(to top, var(--c) 72%, color-mix(in srgb, var(--c) 0%, transparent)); }
+.pc h3 { hyphens: auto; -webkit-hyphens: auto; }
+.pc .n { transition: opacity .3s; }
+.pc h3 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.08; letter-spacing: -0.02em; }
+.pc .yr { font-size: 14px; color: rgba(17,17,17,.6); margin-top: 6px; }
+.pc .more { width: calc((min(100vw, var(--max)) - 2 * var(--pad) - 48px) * 0.489 - 44px); display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s var(--ease), opacity .4s; }
+.pc .more > div { overflow: hidden; }
+.pc .more p { font-size: 15.5px; line-height: 1.5; margin-top: 12px; color: #2b2a27; }
+.pc .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.pc .chips span { background: rgba(255,255,255,.66); border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 500; }
+.pc .go { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.pc .go a, .pc .go span { background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 16px; font: 500 14px var(--display); text-decoration: none; }
+.pc .go a:hover { background: var(--accent); }
+.pc .phone { height: 330px; width: auto; border-radius: 18px; box-shadow: 0 28px 50px -26px rgba(0,0,0,.5); }
+.pc .shot { border-radius: 10px; box-shadow: 0 28px 50px -26px rgba(0,0,0,.45); max-width: none; }
+@media (hover: hover) and (min-width: 861px) {
+  .cards:hover .pc { flex-grow: .8; }
+  .cards:hover .pc:not(:hover) .n { opacity: 0; }
+  .cards:hover .pc:not(:hover) .body { padding-left: 16px; padding-right: 14px; }
+  .cards:hover .pc:not(:hover) h3 { font-size: 19px; overflow-wrap: anywhere; }
+  .pc h3 { transition: font-size .5s var(--ease); }
+  .cards .pc:hover, .cards .pc:focus-within { flex-grow: 2.3; }
+  .pc:hover .more, .pc:focus-within .more { grid-template-rows: 1fr; opacity: 1; transition-delay: .12s; }
+  .pc:hover .art > img, .pc:hover .art > video { transform: scale(1.03); }
+  /* card open: every window shrinks and centres above the story */
+  .pc:hover .dev, .pc:focus-within .dev { transform: translate(calc(((min(100vw, var(--max)) - 2 * var(--pad) - 48px) * .489 - 480px * .84) / 2 - 24px), -20px) scale(.84); }
+}
+
+/* ============ FOLD 4: more projects ============ */
+.fold4 { padding-top: 140px; }
+.list { margin-top: 30px; border-top: 1px solid rgba(17,17,17,.16); }
+.row { display: grid; grid-template-columns: 56px 1.3fr 2fr 200px 24px; gap: 20px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid rgba(17,17,17,.16); text-decoration: none; transition: padding .4s var(--ease), background .3s; }
+.row .i { font: 500 14px var(--display); color: var(--muted); }
+.row b { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; }
+.row .d { color: var(--muted); font-size: 15.5px; }
+.row .y { color: var(--muted); font-size: 14px; text-align: right; white-space: nowrap; }
+.row .ar { transition: transform .4s var(--ease); }
+.row:hover { padding-left: 14px; background: rgba(255,255,255,.4); }
+.row:hover .ar { transform: translateX(4px); color: var(--accent); }
+.peek { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; pointer-events: none; z-index: 40; opacity: 0; scale: .9; transition: opacity .25s, scale .35s var(--ease); box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); background: #fff; }
+.peek.on { opacity: 1; scale: 1; }
+.peek img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* ============ words + contact ============ */
+.fold5 { padding-top: 140px; }
+.words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.word { background: var(--card); border-radius: 16px; padding: 28px 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+.word p { font-family: var(--display); font-size: 21px; line-height: 1.35; letter-spacing: -0.01em; }
+.word cite { font-style: normal; font-size: 14.5px; color: var(--muted); }
+.word cite b { color: var(--ink); font-weight: 600; display: block; }
+.contact { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: center; padding: 220px 0 40px; overflow: visible; }
+.contact .say p { font-size: 19px; color: #3c3b38; max-width: 36ch; margin-top: 18px; }
+.contact h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.04em; font-size: clamp(56px, 9vw, 128px); line-height: 1; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.contact .links a { background: var(--ink); color: var(--bg); text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 500; transition: transform .3s; }
+.contact .links a.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(17,17,17,.25); }
+.contact .links a:hover { transform: translateY(-2px); }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px 0 48px; }
+
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1080px) {
+  .contact { grid-template-columns: 240px 1fr; gap: 40px; }
+}
+@media (max-width: 860px) {
+  :root { --pad: 18px; }
+  .top nav { gap: 16px; font-size: 14px; }
+  .fold1 { padding-top: 20px; }
+  .book { height: 370px; }
+  .avatar { height: 340px; }
+  .contact { grid-template-columns: 1fr; gap: 0; padding-top: 200px; text-align: center; }
+  .contact .say p { margin-left: auto; margin-right: auto; }
+  .contact .links { justify-content: center; }
+  .lanyard { width: 270px; margin: 0 auto; }
+  .fold3 .head { flex-direction: column; align-items: start; }
+  .cards { flex-direction: column; height: auto; }
+  .pc { flex: none; display: flex; flex-direction: column; }
+  .pc .art { position: relative; top: 0; height: 340px; margin-top: 60px; }
+  /* narrow screens: the window spans the card, sized off its width */
+  .pc .art:has(.dev) { container-type: inline-size; height: auto; aspect-ratio: 1.55; margin-top: 56px; overflow: visible; }
+  .pc .art:has(.dev) + .body { padding-top: 20px; }
+  .pc .dev { left: 6cqw; top: 3cqw; width: 88cqw; }
+  .pc .browser { padding-top: 16px; border-radius: 9px; }
+  .pc .browser > i { top: 5px; left: 9px; width: 6px; height: 6px; box-shadow: 10px 0 #febc2e, 20px 0 #28c840; }
+  .pc .handset { padding: 3px; border-radius: 17px; }
+  .pc .handset .scr { border-radius: 14px; }
+  .pc .body { position: relative; }
+  .pc .more { width: auto; max-width: none; grid-template-rows: 1fr; opacity: 1; }
+  .row { grid-template-columns: 36px 1fr 20px; gap: 4px 12px; }
+  .row .d { grid-column: 2; grid-row: 2; }
+  .row .y { grid-column: 2; grid-row: 3; text-align: left; }
+  .row .ar { grid-column: 3; grid-row: 1; }
+  .words { grid-template-columns: 1fr; }
+  .fold3, .fold4, .fold5 { padding-top: 96px; }
+  .peek { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fold1 h1 #hl-a .w { animation: none; opacity: 1; transform: none; }
+  .lanyard { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .pc, .pc .art, .pc .more, .row { transition: none; }
+}
+
+</style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <main>
-    <header class="site-header">
-      <h1 class="logotype"><a href="index.html">Boyi Yang</a></h1>
-      <nav class="site-nav" aria-label="Site">
-        <div class="nav-group">
-          <a href="#work">Work</a>
-          <a href="about.html">About</a>
-        </div>
-        <div class="nav-group">
-          <a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="about.html#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
 
-    <section class="hero">
-      <p class="hero-lead">I lead design teams that make enterprise AI feel
-      simple. Over 14+ years across enterprise SaaS, AI, and mobile I&rsquo;ve
-      gone deep on B2B product design and localization — most recently I led the
-      JAPAC UX team at Oracle NetSuite in Singapore, where I helped define
-      the design patterns behind NetSuite&rsquo;s first generation of AI
-      features.</p>
-    </section>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Boyi Yang</a>
+    <nav aria-label="Site"><a href="#work">Work</a><a href="about.html">About</a><a href="#contact">Contact</a></nav>
+  </header>
 
-
-    <section class="cases" id="work">
-      <p class="section-label">Design strategy &amp; leadership</p>
-
-      <a class="case-card" href="case-team.html">
-        <div class="card-text">
-        <span class="num">01</span>
-        <h3>Building the system behind a high-performing design team</h3>
-        <p>How I built the practices, capabilities, and partnerships that
-        helped a distributed design team raise its quality and influence —
-        without making quality depend on me.</p>
-        <p class="tags"><span>Team management</span><span>UX strategy</span><span>Design operations</span></p>
-        </div>
-        <img class="card-thumb" src="media/team-systems-flow.jpg" alt="" loading="lazy">
-      </a>
-
-    </section>
-
-    <section class="cases" id="deep-dives">
-      <p class="section-label" style="margin-top: 72px;">Product work</p>
-
-      <a class="case-card" href="case-fsm.html">
-        <div class="card-text">
-        <span class="num">02</span>
-        <h3>Field Service Management: designing both sides of a service loop</h3>
-        <p>A customer reports a fault; a scheduler on a web board and a
-        technician on a phone share the job on one record. I blueprinted the service end to end, redesigned
-        the mobile app around the technician&rsquo;s day on the NetSuite
-        design system, hands-on, and mapped where an AI agent belongs on
-        each side of the loop.</p>
-        <p class="tags"><span>Service design</span><span>Enterprise delivery</span><span>AI</span></p>
-        </div>
-        <img class="card-thumb" src="media/FSM/fsm-thumb.jpg" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-japan.html">
-        <div class="card-text">
-        <span class="num">03</span>
-        <h3>Japan Invoice Summary: faster generation without losing financial control</h3>
-        <p>74 minutes to generate five invoice summaries, 94% of it one step.
-        Removing that step would have cost finance users their audit trail — so
-        we made it lightweight instead. 8m21s down to 39s.</p>
-        <p class="tags"><span>Enterprise delivery</span><span>Research</span><span>Localization</span></p>
-        </div>
-        <img class="card-thumb" src="media/japan-invoice-thumb.jpg" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-text-enhance.html">
-        <div class="card-text">
-        <span class="num">04</span>
-        <h3>Text Enhance, designed twice</h3>
-        <p>NetSuite&rsquo;s AI writing assistance under two opposite constraint
-        sets — shipped in the legacy product, then redesigned from telemetry
-        for NetSuite Next and defined as a design-system component.</p>
-        <p class="tags"><span>AI</span><span>Design systems</span></p>
-        </div>
-        <span class="card-thumb thumb-video"><video src="media/TextEnhance/text-enhance-thumb2.mp4" autoplay loop muted playsinline disablepictureinpicture></video></span>
-      </a>
-
-      <a class="case-card" href="case-prompt-studio.html">
-        <div class="card-text">
-        <span class="num">05</span>
-        <h3>Prompt Studio: from developer tool to product</h3>
-        <p>Redesigning NetSuite&rsquo;s prompt customization tool in the earliest
-        days of generative AI — when nobody knew yet what &ldquo;good&rdquo; looked
-        like.</p>
-        <p class="tags"><span>AI</span><span>Research</span></p>
-        </div>
-        <img class="card-thumb" src="media/PromptStudio/prompt-studio-thumb.jpg" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-kokorolab.html">
-        <div class="card-text">
-        <span class="num">06</span>
-        <h3>Kokorolab: an AI image tool for animation fans</h3>
-        <p>My freelance project, and my return to consumer products after
-        six years in enterprise B2B: the only UX on a live AI image product,
-        strategy to execution. 52% activation, 31% day-7 retention, 4.1%
-        paid conversion.</p>
-        <p class="tags"><span>AI</span><span>End-to-end product</span><span>Research</span></p>
-        </div>
-        <img class="card-thumb" src="media/Kokorolab/kokorolab-showcase.png" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-phone.html">
-        <div class="card-text">
-        <span class="num">07</span>
-        <h3>Designing a phone number component for global users</h3>
-        <p>Designing NetSuite Next&rsquo;s international phone number component —
-        the kind of &ldquo;small&rdquo; component that touches every record, every
-        invoice, and every country&rsquo;s formatting rules at once.</p>
-        <p class="tags"><span>Design systems</span><span>Enterprise delivery</span></p>
-        </div>
-        <span class="card-thumb thumb-video"><video src="media/Phone%20number/phone-thumb.mp4" autoplay loop muted playsinline disablepictureinpicture></video></span>
-      </a>
-
-      <a class="case-card" href="case-timeworld.html">
-        <div class="card-text">
-        <span class="num">08</span>
-        <h3>TimeWorld: a unique product for luxury watch collectors</h3>
-        <p>A pre-AI freelance engagement: the app for watch collectors, with
-        18 luxury brands on board — strategy, information architecture, and
-        a design system built entirely from scratch, as the only UX on the
-        team.</p>
-        <p class="tags"><span>End-to-end product</span><span>Design systems</span><span>UX strategy</span></p>
-        </div>
-        <img class="card-thumb" src="media/TimeWorld/timeworld-showcase.png" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-foxsports.html">
-        <div class="card-text">
-        <span class="num">09</span>
-        <h3>Fox Sports Asia: an end-to-end responsive site redesign</h3>
-        <p>From my agency-era consumer work: stakeholder workshops, fan
-        personas, and wireframes that doubled as the product spec — content
-        consumption up 11% after launch.</p>
-        <p class="tags"><span>End-to-end product</span><span>Research</span></p>
-        </div>
-        <img class="card-thumb" src="media/FoxSports/foxsports-persona.png" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-pias.html">
-        <div class="card-text">
-        <span class="num">10</span>
-        <h3>PIAS: an advisor-facing financial planning tool</h3>
-        <p>A tablet and web service for financial advisors who sit face to
-        face with clients — two users, one screen, and a concept tested for
-        comprehension before any build.</p>
-        <p class="tags"><span>Service design</span><span>End-to-end product</span><span>Research</span></p>
-        </div>
-        <img class="card-thumb" src="media/PIAS/pias-cover-ipad.jpg" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-bpi.html">
-        <div class="card-text">
-        <span class="num">11</span>
-        <h3>BPI: a heuristic review of 16 banking sites</h3>
-        <p>A consultancy engagement with no design deliverable — 189
-        findings across a bank&rsquo;s entire digital estate, rated by what
-        each one would cost a real user, and the roadmap for the redesign
-        that followed.</p>
-        <p class="tags"><span>Research</span><span>UX strategy</span></p>
-        </div>
-        <img class="card-thumb" src="media/bpi-thumb.jpg" alt="" loading="lazy">
-      </a>
-
-      <a class="case-card" href="case-ai.html">
-        <div class="card-text">
-        <span class="num">12</span>
-        <h3>Shaping AI UX at NetSuite</h3>
-        <p>When generative AI arrived, our ERP had no design playbook for it.
-        I led the pattern work that became NetSuite&rsquo;s AI design guidelines —
-        and shipped the features that used them.</p>
-        <p class="tags"><span>AI</span><span>UX strategy</span><span>Design systems</span></p>
-        </div>
-        <img class="card-thumb" src="media/ai-pattern-showcase.jpg" alt="" loading="lazy">
-      </a>
-    </section>
-
-    <section class="more">
-      <div class="row">
-        <h3><a href="earlier-work.html">Earlier work</a></h3>
-        <p>A decade of consumer products — Fox Sports, Aviva, 1M-user apps</p>
+  <!-- ============ FOLD 1: hero + what I bring ============ -->
+  <section class="fold1" id="about" aria-labelledby="headline">
+    <div class="book-wrap">
+      <div class="book-stage">
+        <div class="book" id="book" tabindex="0" role="img" aria-label="A folded paper pop-up that opens, scene by scene: Boyi at her desk, playing the violin at home with her cat, scuba diving, and skydiving."></div>
       </div>
-      <div class="row">
-        <h3><a href="about.html">About me</a></h3>
-        <p>Product management → UX → design leadership</p>
+      <img class="book-fallback" id="book-fallback" src="media/Home/hobbies-poster.jpg" alt="" hidden>
+      <div class="book-ui">
+        <button type="button" id="bk-prev" aria-label="Previous scene">←</button>
+        <div class="bk-mid"><span id="bk-cap" aria-live="polite"></span><span class="dots" id="bk-dots"></span></div>
+        <button type="button" id="bk-next" aria-label="Next scene">→</button>
       </div>
-    </section>
+    </div>
+    <h1 id="headline"><span id="hl-a">I design complex products that stay <em>clear</em> in every market they enter.</span> <span class="hl-b">14 years across AI, enterprise SaaS, insurance and consumer products.</span></h1>
 
-    <footer class="site-footer">
-      <p>© <span id="year"></span> Boyi Yang</p>
-      <div class="foot-links">
-        <a href="mailto:byang03@gmail.com">byang03@gmail.com</a>
-        <a href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">LinkedIn</a>
+    <ul class="strengths reveal" aria-label="Key strengths">
+      <li>International &amp; localization</li>
+      <li>Financial &amp; ERP systems</li>
+      <li>AI productivity</li>
+      <li>Service design</li>
+      <li>Design systems</li>
+      <li>Design leadership</li>
+    </ul>
+
+  </section>
+
+  <!-- ============ FOLD 3 ============ -->
+  <section class="fold3" id="work" aria-labelledby="work-title">
+    <div class="head">
+      <h2 class="h2 reveal" id="work-title">Selected work</h2>
+      <p class="reveal">Four projects, four kinds of problem. Hover a card for the story.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ============ FOLD 4 ============ -->
+  <section class="fold4" aria-labelledby="more-title">
+    <h2 class="h2 reveal" id="more-title">More projects</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- ============ words + contact ============ -->
+  <section class="fold5" aria-labelledby="words-title">
+    <h2 class="h2 reveal" id="words-title">Kind words</h2>
+    <div class="words">
+      <figure class="word reveal"><p>&ldquo;What really stands out is that she is also an excellent hands-on UX practitioner. &hellip; She is also very supportive of junior UX designers, providing thoughtful guidance and helping them grow in their work.&rdquo;</p><cite><b>Herbert Hao Zhang</b>Senior conversational system designer, reported to Boyi at Oracle</cite></figure>
+      <figure class="word reveal"><p>&ldquo;She was innovative in identifying new ways to present and guide users through complex setting of country-specific features and options.&rdquo;</p><cite><b>Matt Taylor</b>Product leader, compliance and localization</cite></figure>
+      <figure class="word reveal"><p>&ldquo;She combines user research and data driven approach with easy-to-use interaction design that brings power to the team.&rdquo;</p><cite><b>Verónica Algaba</b>Her manager at McCann</cite></figure>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="lanyard" id="lanyard" title="Give it a tug">
+      <div class="strap"></div>
+      <div class="clip"></div>
+      <div class="sleeve">
+        <img src="media/Home/boyi-casual.jpg" alt="Boyi Yang">
+        <div class="id"><div><b>Boyi Yang</b><span>Design leader · Singapore</span></div><div class="bars" aria-hidden="true"></div></div>
       </div>
-    </footer>
-  </main>
+    </div>
+    <div class="say">
+      <h2 class="reveal" id="contact-title">Let&rsquo;s talk.</h2>
+      <p class="reveal">Hiring for design leadership, or working on localization or AI products? I&rsquo;d like to hear about it.</p>
+      <p class="meta reveal"><span>Singapore Permanent Resident</span> <span>English &amp; Mandarin</span> <span>Previously Oracle NetSuite, Aviva, McCann</span></p>
+      <div class="links reveal">
+        <a href="mailto:yang.boyi@outlook.com">yang.boyi@outlook.com</a>
+        <a class="ghost" href="https://www.linkedin.com/in/yangboyi/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="ghost" href="about.html">About me</a>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 Boyi Yang · Singapore · Pop-up book inspired by <a href="https://github.com/Dksie09/unfold" target="_blank" rel="noopener">unfold</a> by Dksie09</footer>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
-  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
-  <script src="script.js?v=20261101a"></script>
+<script>
+var M = 'media/';
+// Kokorolab card: the homepage hero rebuilt on Boyi's static capture, so the big picture keeps
+// its before-to-after wipe and the thumbnails take turns, as on kokorolab.net.
+function kokoHero() {
+  var K = M + 'Kokorolab/', th = [[6.04, 62.44], [14.24, 60.22], [22.29, 62.44], [30.28, 60.22]], big = '', thumbs = '';
+  for (var i = 0; i < 4; i++) {
+    var d = 'animation-delay:' + (i ? -(24 - 6 * i) : 0) + 's';
+    big += '<div class="ks" style="' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-after.jpg" alt=""><img class="kb" style="' + d + '" src="' + K + 'koko-hero-' + (i + 1) + '-before.jpg" alt=""><span class="kl" style="' + d + '"></span></div>';
+    thumbs += '<span class="kt" style="left:' + th[i][0] + '%;top:' + th[i][1] + '%;' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-before.jpg" alt=""></span>';
+  }
+  return '<div class="dev"><div class="browser"><i></i><div class="koko" role="img" aria-label="Kokorolab homepage: each picture wipes from the original to a variation made from a prompt.">' +
+    '<img class="kbase" src="' + K + 'koko-hero-base.jpg" alt=""><div class="kbig">' + big + '</div>' + thumbs + '</div></div></div>';
+}
+var P = {
+  fsm: { tag: 'Service design', title: 'Field Service Management', yr: '2026', c: '#e9c4ab', href: 'case-fsm.html',
+    art: '<div class="dev"><div class="browser"><i></i><img src="' + M + 'FSM/concept-scheduler-1-3-poster.jpg" alt="Dispatcher&rsquo;s scheduling board and map, sample data."></div><div class="handset" aria-label="Technician&rsquo;s app: the task list, then a tap opens the job view. Sample data." role="img"><div class="scr"><img class="s-list" src="' + M + 'FSM/fsm-list-after.jpg" alt=""><img class="s-detail" src="' + M + 'FSM/fsm-details-after.jpg" alt=""><i class="tap"></i></div></div></div>',
+    text: 'A customer, a technician and an operator all depend on one service record. I blueprinted the whole loop, redesigned the technician&rsquo;s mobile day around it, and mapped where an AI agent belongs on each side.',
+    chips: ['Service blueprint', 'Mobile redesign', 'AI agent concept'] },
+  koko: { tag: 'AI product launch', title: 'Kokorolab, AI Image Generator', yr: '2025–now', c: '#cbd5ec', href: 'case-kokorolab.html',
+    art: kokoHero(),
+    text: 'An AI image tool for anime fans in Japan, taken from idea to a live, paying product as the only designer. It is built around sabun: small variations of one character.',
+    chips: ['52% activation', '31% day-7 retention', '4.1% free-to-paid'] },
+  ai: { tag: 'AI products', title: 'Text Enhance &amp; Prompt Studio', yr: '2023–2025', c: '#d5dcc9', href: 'case-text-enhance.html',
+    art: '<div class="dev"><div class="browser"><i></i><div class="scr16"><img src="' + M + 'TextEnhance/te-form-edit.jpg" alt="A NetSuite sales order in edit mode, sample data."><div class="mag"><i></i><div class="lens"><video src="' + M + 'TextEnhance/text-enhance-thumb2.mp4" autoplay loop muted playsinline aria-label="Magnified: Text Enhance summarises a long comment inside the form field."></video></div></div></div></div></div>',
+    text: 'Generative AI inside NetSuite&rsquo;s everyday forms. Text Enhance shipped in the legacy product, then I redesigned it from telemetry for NetSuite Next. Prompt Studio went from a developer&rsquo;s form to a task-ordered tool for administrators.',
+    chips: ['Shipped twice', 'Telemetry-led redesign', 'Admin tooling'],
+    links: [['Text Enhance', 'case-text-enhance.html'], ['Prompt Studio', 'case-prompt-studio.html']] },
+  japan: { tag: 'Localization', title: 'Japan Invoice Summary', yr: '2022–2025', c: '#ead9bd', href: 'case-japan.html',
+    art: '<div class="dev"><div class="browser"><i></i><div class="jp" data-tab="criteria" role="img" aria-label="Generate Japan Invoice Summary: the criteria tab, then the generation history with each summary&rsquo;s status. Demo data."><img src="' + M + 'Japan/jp-summary-criteria.jpg" alt=""><img class="j2" src="' + M + 'Japan/jp-summary-history.jpg" alt=""><span class="hs" data-tab="criteria" title="Generation Criteria"></span><span class="hs" data-tab="history" title="Generation History"></span><span class="jtap"></span></div></div></div>',
+    text: 'Japan&rsquo;s consolidated monthly bill took 74 minutes for five customers, and almost all of it went to one linking step. I questioned that step instead of only speeding it up, and kept the evidence finance users rely on.',
+    chips: ['8m21s → 39s average', '100% task success', 'Traceability intact'] },
+  patterns: { tag: 'AI strategy', title: 'AI UX patterns at NetSuite', yr: '2023–2024', c: '#dfe6e3', href: 'case-ai.html',
+    art: '<img class="shot" style="height:300px;width:auto;rotate:3deg;margin-left:-20%;margin-top:30px" src="' + M + 'ai-pattern-showcase.jpg" alt="AI UX patterns: invisible, inside, beside, immersive.">',
+    text: 'A cross-organisation discovery that gave product teams one vocabulary for AI: seven patterns, from invisible background help to immersive workspaces. The prototype was demoed in the SuiteWorld 2024 keynote.',
+    chips: ['7 patterns', 'SuiteWorld 2024 keynote'] },
+  team: { tag: 'Leadership', title: 'Leading the team', yr: '2019–2026', c: '#e3ddd3', href: 'case-team.html',
+    art: '<img class="shot" style="height:310px;width:auto;margin-top:30px" src="' + M + 'team-systems-flow.jpg" alt="How the team&rsquo;s systems fit together.">',
+    text: 'A team of five where quality doesn&rsquo;t depend on me: peer review in delivery, work matched to expertise, and AI practised every two weeks.',
+    chips: ['Team of 5', '2 teams adopted peer review', '100% spikes with UX'] }
+};
+var LIST = [
+  ['japan', 'Localization', 'Faster generation without losing the evidence finance relies on.', M + 'Japan/japan-step2-after.jpg'],
+  ['patterns', 'AI strategy', 'Seven AI patterns, demoed in the SuiteWorld 2024 keynote.', M + 'ai-pattern-showcase.jpg'],
+  ['phone', 'Design system', 'The component that touches every record and every country&rsquo;s format.', M + 'Phone%20number/phone-component-design.png', 'Phone number component', '2022–2024', 'case-phone.html'],
+  ['team', 'Leadership', 'Peer review, staffing by expertise, AI practised every two weeks.', M + 'team-systems-flow.jpg'],
+  ['timeworld', 'Consumer', 'A collector&rsquo;s app with 18 luxury watch brands on board.', M + 'TimeWorld/timeworld-showcase.png', 'TimeWorld', '2023', 'case-timeworld.html'],
+  ['pias', 'Aviva Digital', 'Advisor-facing financial planning on tablet and web.', M + 'PIAS/pias-cover-ipad.jpg', 'PIAS', '2018–2019', 'case-pias.html'],
+  ['fox', 'McCann', 'Responsive news site revamp.', M + 'FoxSports/foxsports-wireframes.png', 'Fox Sports Asia', '2017–2018', 'case-foxsports.html'],
+  ['bpi', 'McCann', 'Heuristic review of 16 banking sites, 189 findings.', M + 'BPI/bpi-eg-homepage.jpg', 'BPI heuristic review', '2016–2017', 'case-bpi.html']
+];
+var FIXED = ['fsm', 'koko', 'ai'];
+var fourth = 'japan';
+
+function card(k, i) {
+  var p = P[k];
+  var go = p.links ? p.links.map(function (l) { return '<a href="' + l[1] + '">' + l[0] + ' →</a>'; }).join('')
+                   : '<span>Read the case →</span>';
+  var open = p.links ? '<div class="pc" style="--c:' + p.c + '" tabindex="0">' : '<a class="pc" style="--c:' + p.c + '" href="' + p.href + '">';
+  var close = p.links ? '</div>' : '</a>';
+  return open + '<span class="tag">' + p.tag + '</span><span class="n">0' + (i + 1) + '</span>' +
+    '<div class="art">' + p.art + '</div>' +
+    '<div class="body"><h3>' + p.title + '</h3><div class="yr">' + p.yr + '</div>' +
+    '<div class="more"><div><p>' + p.text + '</p><div class="chips">' + p.chips.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
+    '<div class="go">' + go + '</div></div></div></div>' + close;
+}
+function render() {
+  document.getElementById('cards').innerHTML = FIXED.concat([fourth]).map(card).join('');
+  var rows = LIST.filter(function (r) { return r[0] !== fourth; });
+  document.getElementById('list').innerHTML = rows.map(function (r, i) {
+    var p = P[r[0]] || {};
+    var title = r[4] || p.title, yr = r[5] || p.yr, href = r[6] || p.href;
+    return '<a class="row" href="' + href + '" data-peek="' + r[3] + '" data-pos="' + (r[0] === 'phone' ? '62% 9%' : 'left top') + '"><span class="i">' + String(i + 5).padStart(2, '0') + '</span><b>' + title + '</b><span class="d">' + r[2] + '</span><span class="y">' + r[1] + ' · ' + yr + '</span><span class="ar" aria-hidden="true">→</span></a>';
+  }).join('');
+}
+render();
+
+// headline words rise in one by one
+(function () {
+  var h = document.getElementById('hl-a');
+  h.innerHTML = h.innerHTML.split(/ (?![^<]*>)/).map(function (w, k) { if (w.indexOf('<br') === 0) return w; return '<span class="w" style="animation-delay:' + (0.15 + k * 0.05) + 's">' + w + '</span>'; }).join(' ');
+})();
+// Japan card prototype: click a tab to switch; until then it switches itself every few seconds.
+(function () {
+  var clicked = false, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(jp, tab, demo) {
+    var hs = jp.querySelector('.hs[data-tab="' + tab + '"]'), tap = jp.querySelector('.jtap');
+    if (demo && hs && tap) {
+      tap.style.left = (hs.offsetLeft + hs.offsetWidth / 2) + 'px'; tap.style.top = (hs.offsetTop + hs.offsetHeight / 2) + 'px';
+      tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
+      setTimeout(function () { jp.dataset.tab = tab; }, 220);
+    } else jp.dataset.tab = tab;
+  }
+  if (!reduce) setInterval(function () {
+    var jp = document.querySelector('.pc .jp'); if (!jp || clicked) return;
+    show(jp, jp.dataset.tab === 'history' ? 'criteria' : 'history', true);
+  }, 3600);
+  document.addEventListener('click', function (e) {
+    var hs = e.target.closest && e.target.closest('.jp .hs'); if (!hs) return;
+    e.preventDefault(); e.stopPropagation();          // a tab click switches the screen; it does not open the case
+    clicked = true; show(hs.closest('.jp'), hs.dataset.tab, false);
+  }, true);
+})();
+// badge tug
+(function () {
+  var l = document.getElementById('lanyard');
+  l.addEventListener('click', function () { l.classList.remove('tug'); void l.offsetWidth; l.classList.add('tug'); });
+  l.addEventListener('animationend', function (e) { if (e.animationName === 'tug') l.classList.remove('tug'); });
+})();
+// list hover preview follows the cursor
+(function () {
+  var peek = document.getElementById('peek'), img = peek.querySelector('img'), list = document.getElementById('list');
+  list.addEventListener('pointerover', function (e) {
+    var r = e.target.closest('.row'); if (!r) return;
+    if (img.getAttribute('src') !== r.dataset.peek) img.src = r.dataset.peek;
+    img.style.objectPosition = r.dataset.pos;
+    peek.classList.add('on');
+  });
+  list.addEventListener('pointerleave', function () { peek.classList.remove('on'); });
+  list.addEventListener('pointermove', function (e) { peek.style.translate = (e.clientX + 24) + 'px ' + (e.clientY - 120) + 'px'; });
+})();
+// reveal on scroll
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import { createBook } from './js/popup-book.js?v=20261124b';
+import { SCENES, COVER } from './js/book-scenes.js?v=20261124';
+const el = document.getElementById('book'), cap = document.getElementById('bk-cap'), dots = document.getElementById('bk-dots');
+const stage = document.querySelector('.book-stage'), wrap = document.querySelector('.book-wrap');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try {
+  const markOpen = () => { stage.classList.add('open'); wrap.classList.add('open'); };
+  const book = await createBook(el, SCENES, { cover: await COVER(), edgeTarget: document.querySelector('.book-wrap'), autoplay: 5600, hold: !reduce, onOpen: markOpen });
+  dots.innerHTML = SCENES.map(() => '<i></i>').join('');
+  let t0 = null;
+  const show = (i) => {
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    cap.classList.add('swap'); clearTimeout(t0);
+    t0 = setTimeout(() => { cap.textContent = SCENES[i].title; cap.classList.remove('swap'); }, reduce ? 0 : 300);
+  };
+  show(0); book.onChange(show);
+  if (reduce) markOpen(); else setTimeout(() => book.open(), 3000);
+  document.getElementById('bk-prev').onclick = () => book.prev();
+  document.getElementById('bk-next').onclick = () => book.next();
+} catch (e) {
+  console.warn('Pop-up book unavailable, showing the cover instead.', e);
+  el.hidden = true; document.querySelector('.book-ui').hidden = true;
+  document.getElementById('book-fallback').hidden = false;
+}
+</script>
 </body>
 </html>

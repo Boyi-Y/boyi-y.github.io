@@ -50,3 +50,10 @@ media/FSM/*.mov
 fsm-blueprint-figma-make-prompt.md
 # FSM cover source (served copy is media/FSM/fsm-thumb.jpg)
 media/FSM/Cover thumbnail FSM.png
+# FSM persona photo sources (deck only; served crops live in interview/)
+media/FSM/AU *.png
+# FSM overview export source (served copy is lifecycle-8-steps@2x.png)
+media/FSM/FSM Overview 8 Steps 2x.png
+
+# Internal Oracle source material for the redesign: never publish
+media/Redesign/
