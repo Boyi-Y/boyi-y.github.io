@@ -76,7 +76,16 @@ export async function createBook(el, scenes, opts = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  const built = await Promise.all(scenes.map((s) => s.build()));
+  // The cover needs no downloads, so the book renders at once. Every wall and floor starts as plain
+  // paper and its picture is swapped in when it arrives: scene 0 first, then the rest one by one.
+  const PAPER = document.createElement('canvas'); PAPER.width = PAPER.height = 4;
+  { const x = PAPER.getContext('2d'); x.fillStyle = '#f4ecdd'; x.fillRect(0, 0, 4, 4); }
+  // A texture keeps the size of its first upload, so a picture that arrives later gets a new texture,
+  // and every material that showed the paper placeholder is pointed at it.
+  const slot = () => ({ t: texture(PAPER), mats: [] });
+  const tex = scenes.map(() => ({ left: slot(), right: slot(), floor: slot() }));
+  const use = (sl, ...args) => { const m = paper(sl.t, ...args); sl.mats.push(m); return m; };
+  const loaded = scenes.map(() => false);
   el.appendChild(renderer.domElement);
 
   const plane = new THREE.PlaneGeometry(1, 1);
@@ -84,31 +93,50 @@ export async function createBook(el, scenes, opts = {}) {
   const pages = [];
   for (let k = 0; k <= n; k++) {
     const g = new THREE.Group(); scene.add(g);
-    const a = new THREE.Mesh(plane, paper(k < n ? texture(built[k].right) : coverTex, k * 7 + 1));
+    const a = new THREE.Mesh(plane, k < n ? use(tex[k].right, k * 7 + 1) : paper(coverTex, k * 7 + 1));
     a.position.set(0.5, 0.5, 0.0025); g.add(a);
     // page 0's back is the left wall of the last scene, so the ring closes; page n is the front page while folded
-    const b = new THREE.Mesh(plane, paper(texture(built[(k + n - 1) % n].left), k * 7 + 2));
+    const b = new THREE.Mesh(plane, use(tex[(k + n - 1) % n].left, k * 7 + 2));
     b.rotation.y = Math.PI; b.position.set(0.5, 0.5, -0.0025); g.add(b);
     pages.push({ g, a: a.material, b: b.material });
   }
 
-  const floors = built.map((s, i) => {
+  const floors = scenes.map((s, i) => {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(18), 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0]), 2));
-    const mat = paper(texture(s.floor), 50 + i, true);
+    const mat = use(tex[i].floor, 50 + i, true);
     const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
     return { geo, mat };
   });
 
-  const cards = built.map((s, i) => s.cards.map((c, j) => {
+  function makeCard(c, i, j) {
     const asp = c.canvas.width / c.canvas.height;
     const geo = new THREE.PlaneGeometry(c.size * asp, c.size); geo.translate(0, c.size / 2, 0);
     const mat = paper(texture(c.canvas), 90 + i * 5 + j, true, true);
     const tilt = new THREE.Group(); tilt.add(new THREE.Mesh(geo, mat));
     const base = new THREE.Group(); base.add(tilt); scene.add(base);
     return { base, tilt, mat, at: c.at, lift: c.lift || 0 };
-  }));
+  }
+  const cards = scenes.map(() => []);
+  function fill(i, s) {
+    const t = tex[i];
+    [['left', s.left], ['right', s.right], ['floor', s.floor]].forEach(([k, c]) => {
+      const sl = t[k], old = sl.t; sl.t = texture(c);
+      sl.mats.forEach((m) => { m.uniforms.map.value = sl.t; });
+      old.dispose();
+    });
+    s.cards.forEach((c, j) => cards[i].push(makeCard(c, i, j)));
+    loaded[i] = true;
+  }
+  let firstReady;
+  const first = new Promise((ok) => { firstReady = ok; });
+  (async () => {
+    for (let i = 0; i < n; i++) {
+      try { fill(i, await scenes[i].build()); } catch (e) { console.warn('Pop-up book: scene ' + i + ' did not load', e); }
+      if (i === 0) firstReady();
+    }
+  })();
 
   const LIGHT = new THREE.Vector3(-0.45, 0, 0.9).normalize();
   const held = opts.hold && !reduce;
@@ -179,7 +207,7 @@ export async function createBook(el, scenes, opts = {}) {
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
     camera.aspect = w / h;
-    st.dist = 3.05 * Math.max(1, 1.25 / camera.aspect);
+    st.dist = 3.05 * Math.max(1, (opts.fit || 1.25) / camera.aspect);
     camera.updateProjectionMatrix();
   }
   resize();
@@ -207,7 +235,7 @@ export async function createBook(el, scenes, opts = {}) {
     (opts.edgeTarget || el).style.setProperty('--edge-a', ang.toFixed(2) + 'deg');
   }
 
-  let last = performance.now(), running = true;
+  let last = performance.now(), running = true, drawn = false;
   // While folded, the cover drifts up and down (opts.float px, one rise every opts.floatPeriod s);
   // the drift fades out as the book opens. --lift on the container lets CSS move the shadow with it.
   const FLOAT = reduce ? 0 : (opts.float || 0), FLOAT_T = opts.floatPeriod || 1.8, born = performance.now();
@@ -227,6 +255,7 @@ export async function createBook(el, scenes, opts = {}) {
     if (FLOAT) float(now);
     if (st.pop < 1 && st.open > 0.95) st.pop = Math.min(1, st.pop + dt / 0.75);
     layout(); renderer.render(scene, camera);
+    if (!drawn) { drawn = true; el.classList.add('live'); }
     if (st.open > 0.9) edgeMark();
     if (running) requestAnimationFrame(tick);
   }
@@ -261,10 +290,10 @@ export async function createBook(el, scenes, opts = {}) {
   }
   let auto = null, autoOn = false; // autoOn: should advance by itself (off once the visitor takes over)
   function pauseAuto() { if (auto) { clearInterval(auto); auto = null; } }
-  function resumeAuto() { if (autoOn && !auto && running) auto = setInterval(() => go(pos + 1), opts.autoplay); }
+  function resumeAuto() { if (autoOn && !auto && running) auto = setInterval(() => { if (loaded[(((pos + 1) % n) + n) % n]) go(pos + 1); }, opts.autoplay); }
   function stopAuto() { autoOn = false; pauseAuto(); }
   function startAuto() { if (!reduce && opts.autoplay) { autoOn = true; resumeAuto(); } }
-  function openBook() { if (st.openT >= 1) return; st.openT = 1; startAuto(); if (opts.onOpen) opts.onOpen(); }
+  function openBook() { if (st.openT >= 1) return; if (!loaded[0]) { first.then(openBook); return; } st.openT = 1; startAuto(); if (opts.onOpen) opts.onOpen(); }
   if (!opts.hold) startAuto();
 
   const cv = renderer.domElement;

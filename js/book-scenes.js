@@ -192,7 +192,8 @@ export const PLACEHOLDER_SCENES = [
 export async function fontsReady() { try { await document.fonts.load(`40px ${FONT}`); } catch (e) {} }
 
 // ---------- the real scenes (illustrations by Boyi, made with Jimeng) ----------
-const ART = 'media/Home/book-art/';
+// phones get 640px textures; the book is never wider than the screen there
+const ART = 'media/Home/book-art/' + (matchMedia('(max-width: 760px)').matches ? 'm/' : '');
 function load(src) {
   return new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => fail(new Error('missing ' + src)); im.src = src; });
 }
@@ -210,7 +211,7 @@ async function cutout(src) {
 }
 function scene(key, title, card) {
   return { title, build: async () => {
-    const [left, right, floor, person] = await Promise.all([surface(key + '-left.jpg'), surface(key + '-right.jpg'), surface(key + '-floor.jpg'), cutout(key + '-person.webp')]);
+    const [left, right, floor, person] = await Promise.all([surface(key + '-left.webp'), surface(key + '-right.webp'), surface(key + '-floor.webp'), cutout(key + '-person.webp')]);
     return { left, right, floor, cards: [{ canvas: person, ...card }] };
   } };
 }

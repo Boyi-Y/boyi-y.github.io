@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="any">
 <title>About · Boyi Yang</title>
 <meta name="description" content="About Boyi Yang: design leader in Singapore, originally from Shanghai. Experience, education, strengths, languages and contact.">
@@ -11,9 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #f6f0e6; --ink: #111111; --muted: #6d6c68; --card: #fffcf7; --line: rgba(17,17,17,0.12);
-  --accent: #b4531f; --navy: #283569;
+  --accent: #b4531f; --navy: #283569; --text-2: #2b2a27; --hair: rgba(17,17,17,.25); --chip: rgba(17,17,17,.18);
   --serif: "EB Garamond", Garamond, Georgia, serif;
   --max: 1240px; --pad: 40px;
 }
@@ -62,17 +65,17 @@ img { display: block; max-width: 100%; }
 .chips li { border: 1px solid rgba(17,17,17,.18); border-radius: 999px; padding: 5px 14px; font-size: 16.5px; background: rgba(255,255,255,.4); }
 
 .tools { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 12px; }
-.tools li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2; text-align: center; color: #2b2a27; }
+.tools li { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2; text-align: center; color: var(--text-2); }
 .tools i { width: 62px; height: 62px; border-radius: 16px; background: var(--card); box-shadow: 0 8px 16px -10px rgba(60,40,20,.45), inset 0 0 0 1px rgba(17,17,17,.06); position: relative; }
 .tools i::after { content: ""; position: absolute; inset: 16px; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
-.contact a { text-decoration: none; border-bottom: 1px solid rgba(17,17,17,.25); }
+.contact a { text-decoration: none; border-bottom: 1px solid var(--hair); }
 .contact a:hover { border-color: var(--ink); }
 
 /* outside work: photos pegged to a washing line; on narrow screens the line breaks into shorter lines */
 .outside { padding: 64px 0 24px; }
 .outside h2 { display: flex; align-items: center; gap: 12px; font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
 .outside h2 svg { width: 18px; height: 18px; color: var(--accent); }
-.outside > p { margin-top: 14px; max-width: 46ch; color: #2b2a27; }
+.outside > p { margin-top: 14px; max-width: 46ch; color: var(--text-2); }
 .line { position: relative; margin-top: 36px; }
 .rope { position: absolute; left: 0; overflow: visible; pointer-events: none; }
 .rope path { fill: none; stroke: #8a857a; stroke-width: 1.5; }
@@ -111,6 +114,16 @@ footer a { text-decoration: none; }
   .facts h2, .outside h2, .hi { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .print { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14120f; --ink: #f2ece2; --muted: #a39d92; --card: #1e1b17; --line: rgba(242,236,226,.12); --accent: #ec8b5a; --navy: #b9c2ee; --text-2: #d8d2c7; --hair: rgba(242,236,226,.3); --chip: rgba(242,236,226,.2); }
+  .top .name img { filter: invert(1); }
+  .portrait, .print { background: #f4efe6; }
+  .portrait { box-shadow: 0 22px 34px -18px rgba(0,0,0,.8), 0 1px 2px rgba(0,0,0,.4); }
+  .print { box-shadow: 0 14px 22px -12px rgba(0,0,0,.8), 0 1px 2px rgba(0,0,0,.4); }
+  .tools i { box-shadow: 0 8px 16px -10px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.06); }
+  .chips li { border-color: var(--chip); background: rgba(255,255,255,.04); }
+  .rope path { stroke: #6f6a60; }
+}
 </style>
 </head>
 <body>
@@ -145,7 +158,7 @@ footer a { text-decoration: none; }
 
         <section aria-labelledby="h-tools">
           <h2 id="h-tools"><svg aria-hidden="true"><use href="#star"/></svg>Tools</h2>
-          <ul class="tools"><li><i style="--c:#F24E1E;--m:url(media/About/tools/figma.svg)"></i>Figma</li><li><i style="--c:#D97757;--m:url(media/About/tools/claude.svg)"></i>Claude</li><li><i style="--c:#111111;--m:url(media/About/tools/openai.svg)"></i>ChatGPT · Codex</li><li><i style="--c:#0052CC;--m:url(media/About/tools/jira.svg)"></i>Jira</li><li><i style="--c:#7B5CFF;--m:url(media/About/tools/adobeaftereffects.svg)"></i>After Effects</li><li><i style="--c:#E87A00;--m:url(media/About/tools/adobeillustrator.svg)"></i>Illustrator</li><li><i style="--c:#1E8FE0;--m:url(media/About/tools/adobephotoshop.svg)"></i>Photoshop</li></ul>
+          <ul class="tools"><li><i style="--c:#F24E1E;--m:url(media/About/tools/figma.svg)"></i>Figma</li><li><i style="--c:#D97757;--m:url(media/About/tools/claude.svg)"></i>Claude</li><li><i style="--c:var(--ink);--m:url(media/About/tools/openai.svg)"></i>ChatGPT · Codex</li><li><i style="--c:#0052CC;--m:url(media/About/tools/jira.svg)"></i>Jira</li><li><i style="--c:#7B5CFF;--m:url(media/About/tools/adobeaftereffects.svg)"></i>After Effects</li><li><i style="--c:#E87A00;--m:url(media/About/tools/adobeillustrator.svg)"></i>Illustrator</li><li><i style="--c:#1E8FE0;--m:url(media/About/tools/adobephotoshop.svg)"></i>Photoshop</li></ul>
         </section>
 
         <section aria-labelledby="h-lang">

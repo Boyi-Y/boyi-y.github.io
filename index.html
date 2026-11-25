@@ -3,26 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="any">
 <title>Boyi Yang · Design leader</title>
 <meta name="description" content="Boyi Yang, design leader in Singapore. Localization for Japan and Asia-Pacific, AI products and service design.">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="js/popup-book.js?v=20261125a">
+<link rel="modulepreload" href="js/book-scenes.js?v=20261125a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --bg: #f6f0e6;
   --ink: #111111;
   --muted: #6d6c68;
   --card: #fffcf7;
   --line: rgba(17,17,17,0.09);
   --accent: #b4531f;
+  /* text and lines that sit on the page or on the pastel cards */
+  --text-2: #2b2a27; --text-3: #3c3b38; --soft: rgba(17,17,17,.55); --soft-2: rgba(17,17,17,.6); --hair: rgba(17,17,17,.16); --hover: rgba(255,255,255,.4);
+  /* the one action colour: every button, nothing else */
+  --primary: #a8461c; --on-primary: #fff; --primary-hover: #8c3914;
+  /* labels: information, not actions */
+  --label-bg: rgba(255,255,255,.55); --label-ink: #3d3a35; --kw-bg: rgba(17,17,17,.055);
+  --navy: #283569; --navy-line: rgba(40,53,105,.22); --skel: #e6e0d5;
   --display: "EB Garamond", Garamond, Georgia, serif;
   --body: "EB Garamond", Garamond, Georgia, serif;
   --max: 1240px;
   --pad: 40px;
   --ease: cubic-bezier(.2,.7,.2,1);
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -86,7 +101,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ============ hero pop-up book ============ */
 .book-wrap { width: min(680px, 100%); }
-.book { width: 100%; height: clamp(280px, calc(100vh - 390px), 600px); height: clamp(280px, calc(100svh - 390px), 600px); outline: none; border-radius: 16px; }
+.book { width: 100%; height: clamp(280px, calc(100vh - 390px), 600px); height: clamp(280px, calc(100svh - 390px), 600px); max-height: calc(min(680px, 100vw - 2 * var(--pad)) * .8); outline: none; border-radius: 16px; }
 .book:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .book canvas { display: block; filter: drop-shadow(0 calc(16px + var(--lift, 0) * 1.2px) calc(16px + var(--lift, 0) * .8px) rgba(90, 60, 30, calc(.24 - var(--lift, 0) * .012))); }
 .book-stage { position: relative; }
@@ -191,6 +206,8 @@ img, video { display: block; max-width: 100%; }
 @media (hover: hover) and (min-width: 861px) {
   .cards:hover .pc { flex-grow: .8; }
   .cards:hover .pc:not(:hover) .n { opacity: 0; }
+  .pc .handset { transition: opacity .3s; }
+  .cards:hover .pc:not(:hover) .handset { opacity: 0; }
   .cards:hover .pc:not(:hover) .body { padding-left: 16px; padding-right: 14px; }
   .cards:hover .pc:not(:hover) h3 { font-size: 19px; overflow-wrap: anywhere; }
   .pc h3 { transition: font-size .5s var(--ease); }
@@ -279,6 +296,88 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
   .pc, .pc .art, .pc .more, .row { transition: none; }
 }
 
+
+/* ============ theme: tokens in use, buttons vs labels, loading states, dark mode ============ */
+/* Labels are information: small, square-cornered, no outline. Buttons are actions: pill, solid primary colour, arrow. */
+.strengths li { border: 0; border-radius: 6px; background: var(--kw-bg); color: var(--text-2); font-size: 15px; padding: 7px 11px 8px; }
+.pc .tag { border-radius: 6px; padding: 5px 9px; font-size: 12.5px; letter-spacing: .02em; color: var(--label-ink); background: var(--label-bg); }
+.pc .chips { gap: 6px 8px; }
+.pc .chips span { border-radius: 5px; padding: 3px 8px 4px; font-size: 12.5px; font-weight: 500; color: var(--label-ink); background: var(--label-bg); }
+.pc .go a, .pc .go span, .contact .links a { background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--primary) 70%, transparent); transition: background .2s, transform .2s; }
+.pc .go a:hover, .pc:hover .go span, .contact .links a:hover { background: var(--primary-hover); }
+.contact .links a.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--hair); }
+.contact .links a.ghost:hover { background: var(--hover); }
+
+/* tokens for text and lines that were fixed colours */
+.pc .n { color: var(--soft); }
+.pc .yr { color: var(--soft-2); }
+.pc .more p { color: var(--text-2); }
+.contact .say p { color: var(--text-3); }
+.meta span + span::before { color: var(--soft); }
+.list, .row { border-color: var(--hair); }
+.row:hover { background: var(--hover); }
+.book-ui button { border-color: var(--navy-line); color: var(--navy); }
+.book-ui button:hover { background: var(--card); }
+.book-ui button { flex: none; aspect-ratio: 1; padding: 0; }
+#bk-cap { color: var(--navy); }
+.dots i { background: var(--hair); }
+.dots i.on { background: var(--navy); }
+
+/* screens wait on a quiet skeleton instead of white or black boxes */
+.pc .browser > img, .pc .scr16, .pc .jp, .pc .koko, .pc .koko .kbig, .pc .handset .scr { background-color: var(--skel); }
+
+/* the folded cover is painted as a still image until the 3D book has drawn its first frame */
+.book { position: relative; }
+.book::before { content: ""; position: absolute; inset: 0; background: url(media/Home/cover-poster.webp) center / contain no-repeat; pointer-events: none; transition: opacity .35s ease .15s; }
+.book.live::before { opacity: 0; }
+.book canvas { position: relative; z-index: 1; }
+@media (max-width: 760px) { .book::before { background-image: url(media/Home/cover-poster-m.webp); } }
+@media (max-width: 860px) { .book { height: clamp(270px, 96vw, 370px); } }
+@media (max-width: 760px) { .book { height: clamp(220px, calc((100vw - 36px) * .74), 370px); max-height: none; } }
+
+/* type rule: EB Garamond for headings and titles; anything 16px or smaller is set in the system sans, which stays legible at small sizes */
+.row .d, .row .y, .row .i, .pc .more p, .pc .yr, .pc .n, .pc .tag, .pc .chips span, .strengths li, .word cite, footer { font-family: var(--ui); -webkit-font-smoothing: antialiased; }
+.pc .more p { font-size: 14.5px; line-height: 1.6; }
+.pc .yr { font-size: 13px; font-variant-numeric: tabular-nums; }
+.pc .n { font: 500 12px var(--ui); letter-spacing: .04em; }
+.pc .tag, .pc .chips span { font-size: 12px; font-weight: 500; }
+.strengths li { font-size: 13.5px; padding: 7px 11px; }
+.word cite { font-size: 13.5px; }
+footer { font-size: 13px; }
+
+/* More projects: index, title, description, then the category as a label and the years in their own column */
+.row { grid-template-columns: 40px 1.65fr 2fr 204px 20px; gap: 22px; align-items: center; padding: 20px 4px; }
+.row .i { font: 500 12px var(--ui); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.row b { font-size: 21px; }
+.row .d { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.row .y { display: flex; align-items: center; justify-content: flex-end; gap: 14px; text-align: left; }
+.row .lb { font-size: 12px; font-weight: 500; color: var(--label-ink); background: var(--kw-bg); border-radius: 5px; padding: 3px 8px 4px; white-space: nowrap; }
+.row .yy { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 76px; text-align: right; }
+@media (max-width: 860px) {
+  .row { grid-template-columns: 30px 1fr 20px; gap: 6px 12px; align-items: baseline; }
+  .row .y { justify-content: flex-start; gap: 10px; margin-top: 4px; }
+  .row .yy { min-width: 0; text-align: left; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14120f; --ink: #f2ece2; --muted: #a39d92; --card: #1e1b17; --line: rgba(242,236,226,.1);
+    --accent: #ec8b5a;
+    --text-2: #d8d2c7; --text-3: #cfc9bd; --soft: rgba(242,236,226,.55); --soft-2: rgba(242,236,226,.62); --hair: rgba(242,236,226,.16); --hover: rgba(255,255,255,.045);
+    --primary: #f08a55; --on-primary: #1b0f08; --primary-hover: #ffa36f;
+    --label-bg: rgba(0,0,0,.26); --label-ink: #ece5d9; --kw-bg: rgba(242,236,226,.07);
+    --navy: #b9c2ee; --navy-line: rgba(185,194,238,.32); --skel: #2a2621;
+  }
+  .top .name img { filter: invert(1); }
+  /* the pastel cards keep their hue, deepened for the dark page */
+  .pc { --cd: color-mix(in oklab, var(--c) 24%, #17150f); background: var(--cd); }
+  .pc .body { background: linear-gradient(to top, var(--cd) 72%, color-mix(in srgb, var(--cd) 0%, transparent)); }
+  .pc .browser { box-shadow: 0 28px 50px -24px rgba(0,0,0,.8); }
+  .book canvas { filter: drop-shadow(0 calc(16px + var(--lift, 0) * 1.2px) calc(16px + var(--lift, 0) * .8px) rgba(0, 0, 0, calc(.55 - var(--lift, 0) * .02))); }
+  .word { background: var(--card); }
+  .sleeve { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.08); box-shadow: 0 26px 44px -24px rgba(0,0,0,.7), inset 0 0 0 4px rgba(255,255,255,.05); }
+  .peek { box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -296,7 +395,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
       <div class="book-stage">
         <div class="book" id="book" tabindex="0" role="img" aria-label="A folded paper pop-up that opens, scene by scene: Boyi at her desk, playing the violin at home with her cat, scuba diving, and skydiving."></div>
       </div>
-      <img class="book-fallback" id="book-fallback" src="media/Home/hobbies-poster.jpg" alt="" hidden>
+      <img class="book-fallback" id="book-fallback" src="media/Home/hobbies-poster.jpg" loading="lazy" alt="" hidden>
       <div class="book-ui">
         <button type="button" id="bk-prev" aria-label="Previous scene">←</button>
         <div class="bk-mid"><span id="bk-cap" aria-live="polite"></span><span class="dots" id="bk-dots"></span></div>
@@ -343,7 +442,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 30px
       <div class="strap"></div>
       <div class="clip"></div>
       <div class="sleeve">
-        <img src="media/Home/boyi-casual.jpg" alt="Boyi Yang">
+        <img src="media/Home/boyi-casual.webp" loading="lazy" decoding="async" alt="Boyi Yang">
         <div class="id"><div><b>Boyi Yang</b><span>Design leader · Singapore</span></div><div class="bars" aria-hidden="true"></div></div>
       </div>
     </div>
@@ -370,15 +469,15 @@ function kokoHero() {
   var K = M + 'Kokorolab/', th = [[6.04, 62.44], [14.24, 60.22], [22.29, 62.44], [30.28, 60.22]], big = '', thumbs = '';
   for (var i = 0; i < 4; i++) {
     var d = 'animation-delay:' + (i ? -(24 - 6 * i) : 0) + 's';
-    big += '<div class="ks" style="' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-after.jpg" alt=""><img class="kb" style="' + d + '" src="' + K + 'koko-hero-' + (i + 1) + '-before.jpg" alt=""><span class="kl" style="' + d + '"></span></div>';
-    thumbs += '<span class="kt" style="left:' + th[i][0] + '%;top:' + th[i][1] + '%;' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-before.jpg" alt=""></span>';
+    big += '<div class="ks" style="' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-after.webp" loading="lazy" decoding="async" alt=""><img class="kb" style="' + d + '" src="' + K + 'koko-hero-' + (i + 1) + '-before.webp" loading="lazy" decoding="async" alt=""><span class="kl" style="' + d + '"></span></div>';
+    thumbs += '<span class="kt" style="left:' + th[i][0] + '%;top:' + th[i][1] + '%;' + d + '"><img src="' + K + 'koko-hero-' + (i + 1) + '-before.webp" loading="lazy" decoding="async" alt=""></span>';
   }
   return '<div class="dev"><div class="browser"><i></i><div class="koko" role="img" aria-label="Kokorolab homepage: each picture wipes from the original to a variation made from a prompt.">' +
-    '<img class="kbase" src="' + K + 'koko-hero-base.jpg" alt=""><div class="kbig">' + big + '</div>' + thumbs + '</div></div></div>';
+    '<img class="kbase" src="' + K + 'koko-hero-base.webp" loading="lazy" decoding="async" alt=""><div class="kbig">' + big + '</div>' + thumbs + '</div></div></div>';
 }
 var P = {
   fsm: { tag: 'Service design', title: 'Field Service Management', yr: '2026', c: '#e9c4ab', href: 'case-fsm.html',
-    art: '<div class="dev"><div class="browser"><i></i><img src="' + M + 'FSM/concept-scheduler-1-3-poster.jpg" alt="Dispatcher&rsquo;s scheduling board and map, sample data."></div><div class="handset" aria-label="Technician&rsquo;s app: the task list, then a tap opens the job view. Sample data." role="img"><div class="scr"><img class="s-list" src="' + M + 'FSM/fsm-list-after.jpg" alt=""><img class="s-detail" src="' + M + 'FSM/fsm-details-after.jpg" alt=""><i class="tap"></i></div></div></div>',
+    art: '<div class="dev"><div class="browser"><i></i><img src="' + M + 'FSM/concept-scheduler-1-3-poster.webp" fetchpriority="high" alt="Dispatcher&rsquo;s scheduling board and map, sample data."></div><div class="handset" aria-label="Technician&rsquo;s app: the task list, then a tap opens the job view. Sample data." role="img"><div class="scr"><img class="s-list" src="' + M + 'FSM/fsm-list-after.webp" alt=""><img class="s-detail" src="' + M + 'FSM/fsm-details-after.webp" loading="lazy" alt=""><i class="tap"></i></div></div></div>',
     text: 'A customer, a technician and an operator all depend on one service record. I blueprinted the whole loop, redesigned the technician&rsquo;s mobile day around it, and mapped where an AI agent belongs on each side.',
     chips: ['Service blueprint', 'Mobile redesign', 'AI agent concept'] },
   koko: { tag: 'AI product launch', title: 'Kokorolab, AI Image Generator', yr: '2025–now', c: '#cbd5ec', href: 'case-kokorolab.html',
@@ -386,14 +485,14 @@ var P = {
     text: 'An AI image tool for anime fans in Japan, taken from idea to a live, paying product as the only designer. It is built around sabun: small variations of one character.',
     chips: ['52% activation', '31% day-7 retention', '4.1% free-to-paid'] },
   ai: { tag: 'AI products', title: 'Text Enhance &amp; Prompt Studio', yr: '2023–2025', c: '#d5dcc9', href: 'case-text-enhance.html',
-    art: '<div class="dev"><div class="browser"><i></i><div class="scr16"><img src="' + M + 'TextEnhance/te-form-edit.jpg" alt="A NetSuite sales order in edit mode, sample data."><div class="mag"><i></i><div class="lens"><video src="' + M + 'TextEnhance/text-enhance-thumb2.mp4" autoplay loop muted playsinline aria-label="Magnified: Text Enhance summarises a long comment inside the form field."></video></div></div></div></div></div>',
+    art: '<div class="dev"><div class="browser"><i></i><div class="scr16"><img src="' + M + 'TextEnhance/te-form-edit.webp" loading="lazy" decoding="async" alt="A NetSuite sales order in edit mode, sample data."><div class="mag"><i></i><div class="lens"><video data-src="' + M + 'TextEnhance/text-enhance-thumb2.mp4" poster="' + M + 'TextEnhance/text-enhance-thumb2-poster.webp" loop muted playsinline preload="none" aria-label="Magnified: Text Enhance summarises a long comment inside the form field."></video></div></div></div></div></div>',
     text: 'Generative AI inside NetSuite&rsquo;s everyday forms. Text Enhance shipped in the legacy product, then I redesigned it from telemetry for NetSuite Next. Prompt Studio went from a developer&rsquo;s form to a task-ordered tool for administrators.',
     chips: ['Shipped twice', 'Telemetry-led redesign', 'Admin tooling'],
     links: [['Text Enhance', 'case-text-enhance.html'], ['Prompt Studio', 'case-prompt-studio.html']] },
   japan: { tag: 'Localization', title: 'Japan Invoice Summary', yr: '2022–2025', c: '#ead9bd', href: 'case-japan.html',
-    art: '<div class="dev"><div class="browser"><i></i><div class="jp" data-tab="criteria" role="img" aria-label="Generate Japan Invoice Summary: the criteria tab, then the generation history with each summary&rsquo;s status. Demo data."><img src="' + M + 'Japan/jp-summary-criteria.jpg" alt=""><img class="j2" src="' + M + 'Japan/jp-summary-history.jpg" alt=""><span class="hs" data-tab="criteria" title="Generation Criteria"></span><span class="hs" data-tab="history" title="Generation History"></span><span class="jtap"></span></div></div></div>',
+    art: '<div class="dev"><div class="browser"><i></i><div class="jp" data-tab="criteria" role="img" aria-label="Generate Japan Invoice Summary: the criteria tab, then the generation history with each summary&rsquo;s status. Demo data."><img src="' + M + 'Japan/jp-summary-criteria.webp" loading="lazy" decoding="async" alt=""><img class="j2" src="' + M + 'Japan/jp-summary-history.webp" loading="lazy" decoding="async" alt=""><span class="hs" data-tab="criteria" title="Generation Criteria"></span><span class="hs" data-tab="history" title="Generation History"></span><span class="jtap"></span></div></div></div>',
     text: 'Japan&rsquo;s consolidated monthly bill took 74 minutes for five customers, and almost all of it went to one linking step. I questioned that step instead of only speeding it up, and kept the evidence finance users rely on.',
-    chips: ['8m21s → 39s average', '100% task success', 'Traceability intact'] },
+    chips: ['Generation time −92%', '100% task success', 'Traceability intact'] },
   patterns: { tag: 'AI strategy', title: 'AI UX patterns at NetSuite', yr: '2023–2024', c: '#dfe6e3', href: 'case-ai.html',
     art: '<img class="shot" style="height:300px;width:auto;rotate:3deg;margin-left:-20%;margin-top:30px" src="' + M + 'ai-pattern-showcase.jpg" alt="AI UX patterns: invisible, inside, beside, immersive.">',
     text: 'A cross-organisation discovery that gave product teams one vocabulary for AI: seven patterns, from invisible background help to immersive workspaces. The prototype was demoed in the SuiteWorld 2024 keynote.',
@@ -434,10 +533,17 @@ function render() {
   document.getElementById('list').innerHTML = rows.map(function (r, i) {
     var p = P[r[0]] || {};
     var title = r[4] || p.title, yr = r[5] || p.yr, href = r[6] || p.href;
-    return '<a class="row" href="' + href + '" data-peek="' + r[3] + '" data-pos="' + (r[0] === 'phone' ? '62% 9%' : 'left top') + '"><span class="i">' + String(i + 5).padStart(2, '0') + '</span><b>' + title + '</b><span class="d">' + r[2] + '</span><span class="y">' + r[1] + ' · ' + yr + '</span><span class="ar" aria-hidden="true">→</span></a>';
+    return '<a class="row" href="' + href + '" data-peek="' + r[3] + '" data-pos="' + (r[0] === 'phone' ? '62% 9%' : 'left top') + '"><span class="i">' + String(i + 5).padStart(2, '0') + '</span><b>' + title + '</b><span class="d">' + r[2] + '</span><span class="y"><span class="lb">' + r[1] + '</span><span class="yy">' + yr + '</span></span><span class="ar" aria-hidden="true">→</span></a>';
   }).join('');
 }
 render();
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('#cards video[data-src]'));
+  function start(v) { if (v.src) return; v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!('IntersectionObserver' in window)) { vids.forEach(start); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { start(e.target); io.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
+  vids.forEach(function (v) { io.observe(v); });
+})();
 
 // headline words rise in one by one
 (function () {
@@ -491,16 +597,15 @@ render();
   els.forEach(function (e) { io.observe(e); });
 })();
 </script>
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 <script type="module">
-import { createBook } from './js/popup-book.js?v=20261124e';
-import { SCENES, COVER } from './js/book-scenes.js?v=20261124';
+import { createBook } from './js/popup-book.js?v=20261125a';
+import { SCENES, COVER } from './js/book-scenes.js?v=20261125a';
 const el = document.getElementById('book'), cap = document.getElementById('bk-cap'), dots = document.getElementById('bk-dots');
 const stage = document.querySelector('.book-stage'), wrap = document.querySelector('.book-wrap');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 try {
   const markOpen = () => { stage.classList.add('open'); wrap.classList.add('open'); };
-  const book = await createBook(el, SCENES, { cover: await COVER(), edgeTarget: document.querySelector('.book-wrap'), autoplay: 5600, hold: !reduce, float: 8, floatPeriod: 1.8, onOpen: markOpen });
+  const book = await createBook(el, SCENES, { cover: await COVER(), edgeTarget: document.querySelector('.book-wrap'), autoplay: 5600, hold: !reduce, float: 8, floatPeriod: 1.8, fit: matchMedia('(max-width: 760px)').matches ? 1.6 : 1.25, onOpen: markOpen });
   dots.innerHTML = SCENES.map(() => '<i></i>').join('');
   let t0 = null;
   const show = (i) => {
