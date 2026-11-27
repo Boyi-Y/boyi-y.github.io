@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127d">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,34 +31,43 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · AI product design</p>
+    <div class="a-head">
+      <p class="kicker">AI product design</p>
       <h1>Prompt Studio: from developer tool to&nbsp;product</h1>
-      <p class="sub">Redesigning NetSuite&rsquo;s prompt customization tool in the
+      <p class="a-sub">Redesigning NetSuite&rsquo;s prompt customization tool in the
       earliest days of generative AI — when nobody, anywhere, knew yet what
       &ldquo;good&rdquo; looked like.</p>
       <p class="nda-note">Prompt Studio is a publicly released feature;
       screens shown with sample data.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Lead designer, partnering with researchers on usability testing</dd>
-        <dt>When</dt>
-        <dd>2024–2025, with discovery starting when generative AI was barely
-        a year into enterprise software</dd>
-        <dt>Scope</dt>
-        <dd>Redesign of the prompt authoring &amp; management experience for
-        NetSuite administrators</dd>
-        <dt>Outcome</dt>
-        <dd>Shipped; restructured from a developer form into a task-ordered
-        product</dd>
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Oracle NetSuite · 2024–2025</dd></div>
+        <div><dt>My role</dt><dd>Lead designer, partnering with researchers on usability testing</dd></div>
+        <div><dt>Scope</dt><dd>Redesign of the prompt authoring &amp; management experience for
+        NetSuite administrators</dd></div>
+        <div><dt>Outcome</dt><dd>Shipped; restructured from a developer form into a task-ordered
+        product</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The problem: AI administration nobody had designed before</h2>
+    <div class="a-hero"><div class="hero-win"><div class="win"><img src="media/PromptStudio/prompt-studio-after.png" width="1036" height="905" alt="" loading="eager"></div></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-challenge">The challenge</a></li>
+          <li><a href="#before">Before</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#after">After</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-challenge">
+          <p class="kicker">The challenge</p>
+<h2>The problem: AI administration nobody had designed before</h2>
       <p class="lead">Prompt Studio lets administrators customize the AI
       prompts behind NetSuite&rsquo;s features — tuning how AI writes for their
       company&rsquo;s records, fields, and tone. When this project started,
@@ -64,8 +75,10 @@
       conventions to follow: prompt authoring tools barely existed anywhere,
       let alone patterns for making them usable by admins rather than
       engineers.</p>
-
-      <h2>Before: a developer&rsquo;s form</h2>
+        </section>
+        <section class="a-sec" id="before">
+          <p class="kicker">Before</p>
+<h2>Before: a developer&rsquo;s form</h2>
       <p>The original version exposed the system&rsquo;s internals directly: raw
       template syntax typed by hand, model parameters like Top&nbsp;K and
       frequency penalty presented flat on one page, preview buried at the
@@ -79,8 +92,10 @@
         by hand, model parameters in a row, preview at the bottom. Built by
         developers, for developers.</p>
       </div>
-
-      <h2>Evidence first: watch people fail, study the field</h2>
+        </section>
+        <section class="a-sec" id="evidence">
+          <p class="kicker">Evidence</p>
+<h2>Evidence first: watch people fail, study the field</h2>
       <p>Rather than debating opinions about a tool with no precedent, we
       gathered evidence two ways: usability testing with our researchers to
       see exactly where people fell off, and competitor research across the
@@ -88,8 +103,28 @@
       starting to form. The sessions were humbling in the useful way — the
       flat form&rsquo;s order matched the system&rsquo;s schema, not the user&rsquo;s
       thinking.</p>
-
-      <h2>After: structured around the task, not the schema</h2>
+          <figure class="a-fig stuck">
+            <div class="panel">
+              <div class="flow" aria-label="The form&rsquo;s order, as an admin works through it"><span class="done">Select the record</span><i></i><span class="done">Name it</span><i></i><span class="now">Write the prompt: stalled</span><i></i><span class="later">Model settings</span><i></i><span class="later">Preview</span></div>
+              <div class="scr" style="aspect-ratio:760/697" role="img" aria-label="The original Prompt form with the Prompt template field highlighted where the admin stalls: it holds hand-typed handler syntax. The rest of the form is dimmed; pins mark the model parameters and the preview at the bottom.">
+                <img src="media/PromptStudio/prompt-studio-before.png" width="1376" height="697" alt="" loading="lazy" style="width:181%;max-width:none">
+                <span class="lit" style="left:1.2%;top:51%;width:97.6%;height:15.7%"></span>
+                <span class="pin" style="left:95%;top:51%">1</span>
+                <span class="pin soft" style="left:97%;top:74.5%">2</span>
+                <span class="pin soft" style="left:44%;top:80.5%">3</span>
+              </div>
+              <ol class="notes">
+                <li><b>Write the prompt</b>The template expects syntax typed by hand, with no list of the variables it can use.</li>
+                <li><b>Model settings</b>Top K, Top P and the penalties come before the admin has seen any output.</li>
+                <li><b>Preview</b>The one place that shows the result is last, below everything else.</li>
+              </ol>
+            </div>
+            <figcaption>Illustration: one step of a usability session, recreated on the original form. The notes summarise the form-order problem the sessions surfaced; they are not a transcript.</figcaption>
+          </figure>
+        </section>
+        <section class="a-sec" id="after">
+          <p class="kicker">After</p>
+<h2>After: structured around the task, not the schema</h2>
       <p>The redesign reordered everything around how an admin actually
       thinks:</p>
       <ul>
@@ -117,8 +152,10 @@
       to any particular UI kit — the kind of foundation that outlives
       platform changes, because &ldquo;what am I trying to do first?&rdquo; doesn&rsquo;t
       change when the technology underneath does.</p>
-
-      <h2>Outcome</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome</h2>
       <ul class="outcomes">
         <li>Shipped as part of NetSuite&rsquo;s AI platform.</li>
         <li>Task-first structure validated in usability testing.</li>
@@ -126,15 +163,19 @@
         of AI administration treated as a designed product, not a developer
         surface.</li>
       </ul>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>When a technology is too new to have conventions, the user&rsquo;s task
       order is the only stable foundation — schemas change, models change,
       but &ldquo;what am I trying to do first?&rdquo; doesn&rsquo;t. Test early precisely
       <em>because</em> nobody knows what good looks like yet: in a space with
       no conventions, a handful of usability sessions makes you the
       best-informed person in the room.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-text-enhance.html"><span class="dir">Previous</span>Text Enhance, designed twice</a>
@@ -152,5 +193,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

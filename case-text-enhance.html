@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,10 +31,10 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · Design systems &amp; AI</p>
+    <div class="a-head">
+      <p class="kicker">Design systems &amp; AI</p>
       <h1>Text Enhance, designed twice</h1>
-      <p class="sub">The same AI writing-assistance feature under two opposite
+      <p class="a-sub">The same AI writing-assistance feature under two opposite
       sets of constraints — shipped in the legacy product, then redesigned
       from data for NetSuite Next and defined as a design-system
       component.
@@ -40,34 +42,46 @@
       <p class="nda-note">Text Enhance is a publicly released feature;
       screens shown with sample data, telemetry recreated in relative
       proportions.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Lead designer</dd>
-        <dt>When</dt>
-        <dd>2023–2025</dd>
-        <dt>Scope</dt>
-        <dd>Text Enhance in legacy NetSuite → data-driven redesign for
-        NetSuite Next → full design-system component definition</dd>
-        <dt>Outcome</dt>
-        <dd>Shipped to general availability; multi-language prototype demoed
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Oracle NetSuite · 2023–2025</dd></div>
+        <div><dt>My role</dt><dd>Lead designer</dd></div>
+        <div><dt>Scope</dt><dd>Text Enhance in legacy NetSuite → data-driven redesign for
+        NetSuite Next → full design-system component definition</dd></div>
+        <div><dt>Outcome</dt><dd>Shipped to general availability; multi-language prototype demoed
         in a SuiteWorld 2024 keynote; componentized so other teams inherit
-        the behavior</dd>
+        the behavior</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>Why designing it twice is the story</h2>
+    <div class="a-hero"><div class="hero-win"><div class="win"><img src="media/TextEnhance/te-form-edit.jpg" width="1440" height="900" alt="" loading="eager"></div></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#round-one">Round one</a></li>
+          <li><a href="#round-two">Round two</a></li>
+          <li><a href="#multi-language">Multi-language</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="overview">
+          <p class="kicker">Overview</p>
+<h2>Why designing it twice is the story</h2>
       <p class="lead">NetSuite runs two product streams: the established
       product used by tens of thousands of businesses today, and NetSuite
       Next — a ground-up revamp of the design system, navigation, and
       underlying structure, built AI-ready. I designed Text Enhance for both,
       and the contrast between the two rounds is what makes this project
       worth reading.</p>
-
-      <h2>Round one: ship AI inside a legacy product</h2>
+        </section>
+        <section class="a-sec" id="round-one">
+          <p class="kicker">Round one</p>
+<h2>Round one: ship AI inside a legacy product</h2>
       <p>The brief was to add Text Enhance to the existing NetSuite using only
       existing components — no new patterns, no platform changes. The real
       design work wasn&rsquo;t drawing screens; it was deciding <em>where AI
@@ -82,8 +96,10 @@
         flat menu mixes generation actions with Undo and Redo — everything
         the redesign would later fix.</p>
       </div>
-
-      <h2>Round two: redesign it from data</h2>
+        </section>
+        <section class="a-sec" id="round-two">
+          <p class="kicker">Round two</p>
+<h2>Round two: redesign it from data</h2>
       <p>With the constraint lifted for NetSuite Next, I didn&rsquo;t start from
       the old design — I started from evidence.</p>
       <ol class="steps">
@@ -159,8 +175,10 @@
         relative proportions — exact figures are confidential. Support
         messages dominate the fields; Clean up dominates the actions.</p>
       </div>
-
-      <h2>The multi-language moment</h2>
+        </section>
+        <section class="a-sec" id="multi-language">
+          <p class="kicker">Multi-language</p>
+<h2>The multi-language moment</h2>
       <p>Working from Singapore on a global product, I pushed Text Enhance
       beyond English: I designed the Translate action and co-created the
       multi-language Text Enhance prototype that was demoed in a SuiteWorld
@@ -174,8 +192,10 @@
         Clean up, Make longer, Make shorter, and Translate to English,
         German, or Japanese.</p>
       </div>
-
-      <h2>Outcome</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome</h2>
       <ul class="outcomes">
         <li>Shipped to general availability — now an official
         <a href="https://www.netsuite.com/portal/products/artificial-intelligence-ai/text-enhance.shtml" target="_blank" rel="noopener">NetSuite AI product</a> —
@@ -184,14 +204,18 @@
         <li>Full component definition adopted into the NetSuite Next design
         system — usage, types, interaction, responsive, accessibility.</li>
       </ul>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>Telemetry is a designer&rsquo;s best negotiating tool: every debate about
       visibility, placement, or scope got shorter once we could point at what
       users actually did. And constraints are clarifying — the legacy round
       taught us exactly what the redesign had to fix, which is a research
       method in itself.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-japan.html"><span class="dir">Previous</span>Japan Invoice Summary: faster generation without losing financial control</a>
@@ -209,5 +233,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

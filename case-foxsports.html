@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,31 +31,42 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · End-to-end design</p>
+    <div class="a-head">
+      <p class="kicker">End-to-end design</p>
       <h1>Fox Sports Asia: an end-to-end responsive site&nbsp;redesign</h1>
-      <p class="sub">From my agency-era consumer work: leading the redesign
+      <p class="a-sub">From my agency-era consumer work: leading the redesign
       of a regional sports news site — stakeholder workshops, fan personas,
       and wireframes that doubled as the product spec.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>UX designer — end to end: workshop facilitation, research,
-        information architecture, wireframes, and specs</dd>
-        <dt>When</dt>
-        <dd>2017–2018</dd>
-        <dt>What</dt>
-        <dd>The responsive news site for Fox Sports Asia — football, tennis,
-        motorsport, and more, across Asian markets</dd>
-        <dt>Outcome</dt>
-        <dd>Launched as foxsportsasia.com · content consumption up 11%</dd>
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>MRM//McCann, for Fox Sports Asia · 2017–2018</dd></div>
+        <div><dt>My role</dt><dd>UX designer — end to end: workshop facilitation, research,
+        information architecture, wireframes, and specs</dd></div>
+        <div><dt>What</dt><dd>The responsive news site for Fox Sports Asia — football, tennis,
+        motorsport, and more, across Asian markets</dd></div>
+        <div><dt>Outcome</dt><dd>Launched as foxsportsasia.com · content consumption up 11%</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The brief: one site, every kind of fan</h2>
+    <div class="a-hero"><div class="hero-plain"><img src="media/FoxSports/foxsports-wireframes.png" width="1540" height="995" alt="" loading="eager"></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-brief">The brief</a></li>
+          <li><a href="#stakeholders">Stakeholders</a></li>
+          <li><a href="#personas">Personas</a></li>
+          <li><a href="#wireframes">Wireframes</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-brief">
+          <p class="kicker">The brief</p>
+<h2>The brief: one site, every kind of fan</h2>
       <p class="lead">Sports fandom in Asia has a particular shape: the
       matches that matter most are often played in Europe, in the middle of
       the Asian night. Fans follow multiple sports at once, across every
@@ -62,8 +75,10 @@
       <p>Fox Sports Asia needed one responsive site to serve all of them —
       and the redesign had to convince a room of stakeholders with different
       priorities before anything could ship.</p>
-
-      <h2>Start with the stakeholders, not the screens</h2>
+        </section>
+        <section class="a-sec" id="stakeholders">
+          <p class="kicker">Stakeholders</p>
+<h2>Start with the stakeholders, not the screens</h2>
       <p>The UX team opened with a design workshop that put the
       stakeholders inside the fan&rsquo;s experience instead of debating
       features — and I was one of its facilitators. We split participants
@@ -74,8 +89,10 @@
       <p>The workshop did two jobs at once: it produced a shared, prioritized
       backlog — and it converted stakeholders into co-authors of the design
       direction rather than reviewers of it.</p>
-
-      <h2>Personas grounded in interviews and data</h2>
+        </section>
+        <section class="a-sec" id="personas">
+          <p class="kicker">Personas</p>
+<h2>Personas grounded in interviews and data</h2>
       <p>From interviews and behavioral data, we grouped fans by intensity —
       casual, average, avid — and built personas with the texture that makes
       research actionable. Sam, our avid football fan in Singapore, watches
@@ -92,8 +109,10 @@
         <p class="figcap">Sam, the avid fan: one of three research-grounded
         personas that anchored both the workshop and the design.</p>
       </div>
-
-      <h2>Wireframes that doubled as the spec</h2>
+        </section>
+        <section class="a-sec" id="wireframes">
+          <p class="kicker">Wireframes</p>
+<h2>Wireframes that doubled as the spec</h2>
       <p>For delivery, I made one document carry both the responsive
       wireframes and the product function specs — every module annotated
       with its content rules, formats, and edge cases, for desktop and
@@ -106,21 +125,27 @@
         product function specs, together — a single source of truth for the
         build.</p>
       </div>
-
-      <h2>Outcome</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome</h2>
       <ul class="outcomes">
         <li>Launched as foxsportsasia.com, serving fans across the
         region.</li>
         <li>Content consumption rose 11% after the revamp.</li>
       </ul>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>Sports fans were the original multi-device users — Sam taught me
       about cross-screen journeys years before it became a design cliché.
       And a wireframe that carries the spec is a contract: the discipline of
       writing content rules next to the layout caught more problems than any
       review meeting did.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-timeworld.html"><span class="dir">Previous</span>TimeWorld: a unique product for luxury watch collectors</a>
@@ -138,5 +163,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

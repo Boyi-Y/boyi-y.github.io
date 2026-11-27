@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,29 +31,42 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · Enterprise delivery</p>
+    <div class="a-head">
+      <p class="kicker">Enterprise delivery</p>
       <h1>Faster generation without losing financial&nbsp;control</h1>
-      <p class="sub">Japan&rsquo;s Invoice Summary took 74 minutes to run and
+      <p class="a-sub">Japan&rsquo;s Invoice Summary took 74 minutes to run and
       almost all of it went to one step. The obvious fix would have cost
       finance users the evidence they rely on.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Lead designer, Japan localization</dd>
-        <dt>When</dt>
-        <dd>2022&ndash;2025 · Oracle NetSuite</dd>
-        <dt>Context</dt>
-        <dd>Japan&rsquo;s Qualified Invoice System · October 2023</dd>
-        <dt>Impact</dt>
-        <dd>Average generation time 8m 21s &rarr; 39s, with traceability intact</dd>
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Oracle NetSuite · 2022–2025</dd></div>
+        <div><dt>My role</dt><dd>Lead designer, Japan localization</dd></div>
+        <div><dt>Context</dt><dd>Japan&rsquo;s Qualified Invoice System · October 2023</dd></div>
+        <div><dt>Outcome</dt><dd>Average generation time 8m 21s &rarr; 39s, with traceability intact</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>Overview</h2>
+    <div class="a-hero"><div class="hero-win"><div class="win"><img src="media/Japan/jp-summary-criteria.jpg" width="1440" height="900" alt="" loading="eager"></div></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#the-problem">The problem</a></li>
+          <li><a href="#a-different-question">A different question</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#the-interviews">The interviews</a></li>
+          <li><a href="#design-direction">Design direction</a></li>
+          <li><a href="#verification">Verification</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="overview">
+          <p class="kicker">Overview</p>
+<h2>Overview</h2>
       <p class="lead">In Japan it is common for companies to invoice customers
       and handle incoming payments through <em>shimeseikyu</em>, a billing
       practice unique to the country. A Japan invoice summary is the document
@@ -68,10 +83,11 @@
         result is one consolidated PDF per customer &mdash; every transaction
         for the period on a single document.</p>
       </div>
-
-      <div class="split">
-        <div class="split-text">
-          <h2>What &ldquo;slow&rdquo; actually meant</h2>
+        </section>
+        <section class="a-sec" id="the-problem">
+          <p class="kicker">The problem</p>
+<div class="split">
+        <div class="split-text"><h2>What &ldquo;slow&rdquo; actually meant</h2>
           <p>The top issue was the wait, and customers had been reporting it
           for years. The product&rsquo;s answer was a banner: the process may
           take some time, and you will be notified by email once generation is
@@ -113,8 +129,10 @@
           </svg>
         </div>
       </div>
-
-      <h2>A different question</h2>
+        </section>
+        <section class="a-sec" id="a-different-question">
+          <p class="kicker">A different question</p>
+<h2>A different question</h2>
       <p>Generation was slow because the system updated every individual
       transaction to create the linkage between it and its summary. To
       engineering this was a performance problem: months of work to make the
@@ -132,8 +150,10 @@
         <p class="figcap">A link is created between the invoice summary and each
         of the invoices inside it.</p>
       </div>
-
-      <h2>Research: understand the workflow before changing it</h2>
+        </section>
+        <section class="a-sec" id="research">
+          <p class="kicker">Research</p>
+<h2>Research: understand the workflow before changing it</h2>
       <p>To learn how Japanese customers actually manage invoice summaries
       &mdash; and to assess the impact of the tax rule arriving in October 2023
       &mdash; I ran <strong>four online interviews</strong>, two in English and
@@ -169,8 +189,10 @@
         <p class="figcap">The journey map, built with the Japan Professional
         Services team.</p>
       </div>
-
-      <h2>The interviews that changed the answer</h2>
+        </section>
+        <section class="a-sec" id="the-interviews">
+          <p class="kicker">The interviews</p>
+<h2>The interviews that changed the answer</h2>
       <p>The workshop was followed by finance-expert interviews, and they
       challenged my first assumption directly. Finance users told us they
       <em>do</em> review individual transactions &mdash; to reconcile totals,
@@ -179,8 +201,10 @@
       belongs to exactly one invoice summary.</p>
       <p>That reframed the problem. <strong>The link was not disposable. It
       needed a more efficient workflow.</strong></p>
-
-      <h2>From insight to design direction</h2>
+        </section>
+        <section class="a-sec" id="design-direction">
+          <p class="kicker">Design direction</p>
+<h2>From insight to design direction</h2>
       <h3>1. Redesign the flow</h3>
       <p>The goal was never to hide the processing time. It was to remove an
       unnecessary dependency from the user&rsquo;s path. Verification moves to
@@ -288,8 +312,10 @@
       </div>
       <p class="nda-note">Screens shown with demo data; details abstracted to
       respect confidentiality. The regulatory context is public.</p>
-
-      <h2>Verification after the redesign</h2>
+        </section>
+        <section class="a-sec" id="verification">
+          <p class="kicker">Verification</p>
+<h2>Verification after the redesign</h2>
       <p>We ran <strong>five moderated prototype sessions in August 2024</strong>
       using dscout and Zoom. Participants completed realistic standard and
       consolidated tasks: select a subsidiary, closing date and customers;
@@ -383,8 +409,10 @@
       <p>The sessions confirmed the redesigned flow was understandable enough to
       complete the core tasks, and identified exactly which content and labelling
       changes were needed before wider rollout.</p>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>For localization work, usability is inseparable from operational and
       regulatory context. A technically elegant solution can still fail if it
       removes the evidence users need to perform financial checks &mdash; which
@@ -399,7 +427,9 @@
         <li>Preserve user trust by making system relationships, consequences
         and exceptions visible.</li>
       </ul>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-fsm.html"><span class="dir">Previous case</span>Field Service Management: designing both sides of a service loop</a>
@@ -417,5 +447,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

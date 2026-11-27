@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,36 +31,50 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Case study 01 · AI strategy</p>
+    <div class="a-head">
+      <p class="kicker">AI strategy</p>
       <h1>Shaping AI UX at NetSuite</h1>
-      <p class="sub">A cross-org discovery that gave product teams a shared
-      framework for conversational AI — when AI appears, where it lives, and
-      the patterns that keep it consistent.</p>
+      <p class="a-sub">An early exploration that gave NetSuite&rsquo;s first AI
+      features one way to look and behave, so that product teams didn&rsquo;t each
+      invent their own: when AI appears, where it lives, and the patterns that
+      keep it consistent.</p>
       <p class="nda-note">This case study describes discovery work at a
       framework level; internal details are abstracted, and the prototype
       shown here was publicly demoed.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Design lead on Global/AI UX discovery — a cross-org project with
-        design partners across regions; I also mentored a designer through it</dd>
-        <dt>When</dt>
-        <dd>2023–2024</dd>
-        <dt>Scope</dt>
-        <dd>&ldquo;Ask Oracle&rdquo; conversational-AI discovery · AI interaction
-        framework · interim AI UX design system · conversational prototype</dd>
-        <dt>Outcome</dt>
-        <dd>A seven-pattern framework and component foundation product teams
-        build from instead of designing AI interactions from scratch;
-        prototype demoed in a SuiteWorld 2024 keynote</dd>
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Oracle NetSuite · 2023–2024</dd></div>
+        <div><dt>My role</dt><dd>Design lead on Global/AI UX discovery, a cross-org project; nearly
+        every key decision came out of working sessions with one other designer.
+        I also mentored a designer through it</dd></div>
+        <div><dt>Scope</dt><dd>&ldquo;Ask Oracle&rdquo; conversational-AI discovery · AI interaction
+        framework · interim AI UX design system · conversational prototype</dd></div>
+        <div><dt>Outcome</dt><dd>The playbook NetSuite&rsquo;s first AI features were built with, taught
+        to teams at a hackathon; prototype demoed in a SuiteWorld 2024
+        keynote</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The situation</h2>
+    <div class="a-hero"><div class="hero-plain"><img src="media/ai-pattern-showcase.jpg" width="1672" height="941" alt="" loading="eager"></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-situation">The situation</a></li>
+          <li><a href="#the-framework">The framework</a></li>
+          <li><a href="#in-practice">In practice</a></li>
+          <li><a href="#how-teams-used-it">How teams used it</a></li>
+          <li><a href="#suiteworld-2024">SuiteWorld 2024</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#in-hindsight">In hindsight</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-situation">
+          <p class="kicker">The situation</p>
+<h2>The situation</h2>
       <p class="lead">In 2023, generative AI landed in enterprise software all
       at once — and every product team wanted to bolt on a chatbot. NetSuite,
       an ERP used by tens of thousands of companies, faced the classic risk:
@@ -69,8 +85,10 @@
       every team was about to answer differently: when should AI appear, where
       should it live in the interface, and what components make it feel like
       one product.</p>
-
-      <h2>The framework: two questions before any screens</h2>
+        </section>
+        <section class="a-sec" id="the-framework">
+          <p class="kicker">The framework</p>
+<h2>The framework: two questions before any screens</h2>
       <p>Instead of starting from screens, we started from an interaction
       model built on two axes:</p>
       <ul>
@@ -85,10 +103,10 @@
       </ul>
       <p>That matrix produced <strong>seven named AI UX patterns</strong>,
       from full-screen conversational experiences down to lightweight and
-      background assistance. The power of the taxonomy is what it does to
-      roadmap conversations: a team proposing an AI feature no longer starts
-      with &ldquo;let&rsquo;s add a chat window&rdquo; — they locate their scenario in the
-      matrix and inherit the right pattern. Writing assistance inside a
+      background assistance. What the taxonomy changed was the
+      starting point of those conversations: a team proposing an AI feature could start by
+      locating its scenario in the matrix and inheriting a pattern, instead of
+      starting from &ldquo;let&rsquo;s add a chat window&rdquo;. Writing assistance inside a
       field, anomaly detection running invisibly, an assistant beside the
       workflow: all one system, not three inventions.</p>
 
@@ -99,8 +117,10 @@
         immersive workspace. Recreated for this portfolio; the original
         NetSuite documents are confidential.</p>
       </div>
-
-      <h2>From framework to practice</h2>
+        </section>
+        <section class="a-sec" id="in-practice">
+          <p class="kicker">In practice</p>
+<h2>From framework to practice</h2>
       <p>A taxonomy nobody can build from is a poster. The discovery brought
       together everything needed to make the model usable:</p>
       <ul>
@@ -123,14 +143,35 @@
       direction — and I mentored a designer through the discovery, because
       patterns that live in one person&rsquo;s head don&rsquo;t survive that person&rsquo;s
       vacation.</p>
-
-      <h2>Proving it on the biggest stage</h2>
+        </section>
+        <section class="a-sec" id="how-teams-used-it">
+          <p class="kicker">How teams used it</p>
+<h2>How teams used it</h2>
+      <p>A framework only matters if teams pick it up, so we didn&rsquo;t leave it in
+      a document. I walked teams through it at an internal hackathon, as the
+      way to build an AI feature: find your scenario, take the pattern, use
+      the components. The first wave of NetSuite AI features was built that
+      way, among them SuiteAnalytics Assistant, Financial Exception
+      Management, <a href="case-text-enhance.html">Text Enhance</a> and
+      <a href="case-prompt-studio.html">Prompt Studio</a>. Later features such
+      as document-to-record and document summary drew on the same
+      patterns.</p>
+      <p>It was early exploration rather than a grand strategy, and its job was
+      practical: AI features from different teams came out looking and
+      behaving like one product, rather than a set of separate
+      inventions.</p>
+        </section>
+        <section class="a-sec" id="suiteworld-2024">
+          <p class="kicker">SuiteWorld 2024</p>
+<h2>Proving it on the biggest stage</h2>
       <p>The &ldquo;Ask Oracle&rdquo; exploration became <em>NetSuite Assistant in
       Global Search</em> — a prototype I co-created that was demoed in a
       SuiteWorld 2024 keynote: conversational assistance woven into the
       product&rsquo;s core navigation rather than bolted on beside it.</p>
-
-      <h2>Outcome — and an honest status</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome — and an honest status</h2>
       <ul class="outcomes">
         <li>A reusable conversational-AI framework: seven patterns with a
         shared vocabulary that product teams reference instead of designing
@@ -139,10 +180,10 @@
         components.</li>
         <li>A keynote-stage prototype demonstrating the immersive end of the
         framework.</li>
-        <li>The pattern thinking flowed directly into shipped AI features —
-        <a href="case-text-enhance.html">Text Enhance</a> (the &ldquo;inside&rdquo;
-        pattern) and <a href="case-prompt-studio.html">Prompt Studio</a>
-        among them.</li>
+        <li>The first wave of NetSuite AI features was built with it, with a
+        consistent style and interaction across teams.
+        <a href="case-text-enhance.html">Text Enhance</a> is the
+        &ldquo;inside&rdquo; pattern in practice.</li>
       </ul>
       <p>This was discovery work, and I present it as such: a foundation,
       deliberately built before the features — not a shipped experience
@@ -152,15 +193,39 @@
         NetSuite AI products.&rdquo;</p>
         <cite>— Senior design manager, Oracle (performance review)</cite>
       </div>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="in-hindsight">
+          <p class="kicker">In hindsight</p>
+<h2>What I would change today</h2>
+      <p>The framework answered a 2023 question: where should AI show up in the
+      interface? Most of its patterns assume a person asks and the AI
+      responds. With agents that take several steps, use tools and work
+      inside a workflow, the harder questions are about judgement rather than
+      placement. If I rebuilt it now, I would add:</p>
+      <ul>
+        <li><strong>Agents and workflows</strong>, not only assistants: how a
+        task that spans several steps and records is handed to AI, and where
+        it comes back to a person.</li>
+        <li><strong>Skills</strong>: the specific things an agent is allowed to
+        do, named and designed one by one, so people know what they are
+        delegating.</li>
+        <li><strong>Judgement steps</strong>: when the system should call a
+        model at all, when it should show its sources, and when a person must
+        approve before anything changes.</li>
+      </ul>
+      <p>That next version is the one I want to build.</p>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>AI patterns age faster than form patterns. The framework we drew in
-      year one needed revisiting within months as the models improved —
+      year one needed revisiting within months as the models improved, so
       governing a living pattern library matters more than any first version
-      of it. And in AI strategy work, the most valuable artifact isn&rsquo;t a
-      screen: it&rsquo;s a shared vocabulary. Once seven patterns had names, every
-      roadmap conversation across teams got shorter.</p>
-    </article>
+      of it. And in early AI work, the most useful artifact isn&rsquo;t a screen:
+      it&rsquo;s a shared vocabulary that lets several teams build as one.</p>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="index.html#work"><span class="dir">Back</span>All work</a>
@@ -178,5 +243,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,40 +31,51 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · End-to-end product</p>
+    <div class="a-head">
+      <p class="kicker">End-to-end product</p>
       <h1>Kokorolab: an AI image tool for animation&nbsp;fans</h1>
-      <p class="sub">My freelance project — and my return to consumer
+      <p class="a-sub">My freelance project — and my return to consumer
       products after six years in enterprise B2B. I&rsquo;m the only UX designer
       on the team: research, strategy, UX, UI, and monetization, on a live
       AI image tool for animation fans — a niche market with special needs,
       built around an insight from Japanese creator culture.
       <a href="https://kokorolab.net/ja/home" target="_blank" rel="noopener">See it live →</a></p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Freelance designer — the only UX on the team, from strategy to
-        execution: research, product concept, UX, UI, pricing experience</dd>
-        <dt>When</dt>
-        <dd>2025–present</dd>
-        <dt>What</dt>
-        <dd>Kokorolab — anime &amp; realistic image generation for the
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Kokorolab, freelance · 2025–now</dd></div>
+        <div><dt>My role</dt><dd>Freelance designer — the only UX on the team, from strategy to
+        execution: research, product concept, UX, UI, pricing experience</dd></div>
+        <div><dt>What</dt><dd>Kokorolab — anime &amp; realistic image generation for the
         Japanese market, built as two features: an image editor
         (prompt-to-image and <em>sabun</em> variations) and story creation
-        with consistent characters</dd>
-        <dt>Results</dt>
-        <dd>52% new-user activation · 31% seven-day retention · 4.1%
-        free-to-paid conversion</dd>
-        <dt>Status</dt>
-        <dd>Live at <a href="https://kokorolab.net/ja/home" target="_blank" rel="noopener">kokorolab.net</a>
-        with paid subscription tiers</dd>
+        with consistent characters</dd></div>
+        <div><dt>Outcome</dt><dd>52% new-user activation · 31% seven-day retention · 4.1%
+        free-to-paid conversion<br>Live at <a href="https://kokorolab.net/ja/home" target="_blank" rel="noopener">kokorolab.net</a>
+        with paid subscription tiers</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The insight: 差分, not one-off images</h2>
+    <div class="a-hero"><div class="hero-win"><div class="win"><img src="media/Kokorolab/koko-hero-base.jpg" width="1200" height="750" alt="" loading="eager"></div></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-insight">The insight</a></li>
+          <li><a href="#two-fluencies">Two fluencies</a></li>
+          <li><a href="#story">Story</a></li>
+          <li><a href="#my-role">My role</a></li>
+          <li><a href="#design-system">Design system</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#why-it-matters">Why it matters</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-insight">
+          <p class="kicker">The insight</p>
+<h2>The insight: 差分, not one-off images</h2>
       <p class="lead">Most AI image tools treat every generation as a one-off:
       you prompt, you get a picture, you start over. But Japanese 2D creator
       culture has a concept the generic tools ignore — <em>sabun</em> (差分),
@@ -87,8 +100,10 @@
       <p>The product&rsquo;s promise isn&rsquo;t &ldquo;generate an image&rdquo; — it&rsquo;s
       <strong>keep the character, change the moment</strong>. That one framing
       decision drove every design choice that followed.</p>
-
-      <h2>Designing for two fluencies at once</h2>
+        </section>
+        <section class="a-sec" id="two-fluencies">
+          <p class="kicker">Two fluencies</p>
+<h2>Designing for two fluencies at once</h2>
       <p>The audience splits into two kinds of users: casual creators who
       describe what they want in plain language, and power users from the
       dōjin world who think in the tag vocabulary of image boards. Rather
@@ -98,8 +113,10 @@
       language and produces the same kind of result. It&rsquo;s progressive
       disclosure applied to prompting: expertise changes your input style,
       not your capability.</p>
-
-      <h2>Story: giving images the context words have</h2>
+        </section>
+        <section class="a-sec" id="story">
+          <p class="kicker">Story</p>
+<h2>Story: giving images the context words have</h2>
       <p>The hardest AI UX problem in image generation is continuity — models
       forget what your character looks like between generations. Kokorolab&rsquo;s
       story feature treats that as the product&rsquo;s central job. The flow:
@@ -122,8 +139,10 @@
         with tag completion and quality presets quietly serving both casual
         and power users along the way.</p>
       </div>
-
-      <h2>The only UX in the room — strategy to execution</h2>
+        </section>
+        <section class="a-sec" id="my-role">
+          <p class="kicker">My role</p>
+<h2>The only UX in the room — strategy to execution</h2>
       <p>This is a freelance project, and I am the only UX person on the
       team. There&rsquo;s no researcher to brief, no PM to frame the problem, no
       junior designer to delegate to. Whatever the product needs from design,
@@ -148,16 +167,20 @@
         with Japanese, applying everything my localization research taught
         me about how Japan reads density, tone, and detail.</li>
       </ul>
-
-      <h2>Customized Tailwind — pragmatism for a team of one</h2>
+        </section>
+        <section class="a-sec" id="design-system">
+          <p class="kicker">Design system</p>
+<h2>Customized Tailwind — pragmatism for a team of one</h2>
       <p>A one-person design team doesn&rsquo;t have the luxury of building a
       design system from scratch — and this product didn&rsquo;t need one. I
       leaned on Tailwind&rsquo;s toolkit and customized its color and typography
       to carry Kokorolab&rsquo;s style. Consistency comes from Tailwind&rsquo;s
       constraints; identity comes from the customization. Knowing which
       corners are safe to cut is the skill.</p>
-
-      <h2>Outcome</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome</h2>
       <div class="figure zoom">
         <img src="media/Kokorolab/kokorolab-showcase.png" alt="Kokorolab design showcase: the landing page with the tagline 'Start with one image, infinite imagination to realize', the dark story editor with scene editing and reference images, character variant grids showing the same character in different outfits, the variants panel, login, and the quick-start inspiration gallery.">
         <p class="figcap">The shipped design across web: landing, the story
@@ -171,8 +194,10 @@
         <li><strong>31%</strong> seven-day retention.</li>
         <li><strong>4.1%</strong> free-to-paid conversion.</li>
       </ul>
-
-      <h2>Why this matters next to my enterprise work</h2>
+        </section>
+        <section class="a-sec" id="why-it-matters">
+          <p class="kicker">Why it matters</p>
+<h2>Why this matters next to my enterprise work</h2>
       <p>The past six years of my career have been enterprise B2B. Before
       Oracle, I spent a decade shipping consumer products at IT companies and
       agencies — so Kokorolab is a precious opportunity to bring those
@@ -181,8 +206,10 @@
       discipline, refreshed terrain. It keeps me honest about what shipping
       really takes — and it&rsquo;s proof that the AI fluency I built with my team
       is something I practice myself, at product scale.</p>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>This project ran the entire design chain through my own hands:
       choosing the brand color, defining the design system, mapping the user
       flows, and carrying everything to hi-fi mockups for the final product.
@@ -204,7 +231,9 @@
       one culturally rooted behavior seriously. That&rsquo;s the same lesson my
       enterprise localization work keeps teaching: the default is not the
       world.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-prompt-studio.html"><span class="dir">Previous</span>Prompt Studio: from developer tool to product</a>
@@ -222,5 +251,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

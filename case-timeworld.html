@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,35 +31,46 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · End-to-end product</p>
+    <div class="a-head">
+      <p class="kicker">End-to-end product</p>
       <h1>TimeWorld: a unique product for luxury watch&nbsp;collectors</h1>
-      <p class="sub">A freelance engagement from my pre-AI days: the app for
+      <p class="a-sub">A freelance engagement from my pre-AI days: the app for
       watch collectors, where I was the only UX on the team — product
       strategy, information architecture, UI, and a design system built
       entirely from scratch.
       <a href="https://timeworld.io/" target="_blank" rel="noopener">See it live →</a></p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Freelance designer — the only UX on the team: strategy,
-        information architecture, design system, UI</dd>
-        <dt>When</dt>
-        <dd>2023 — before AI-assisted design workflows existed; everything
-        by hand</dd>
-        <dt>What</dt>
-        <dd>TimeWorld — an app for watch collectors: horology news, direct
-        connections with brands, and a collector community</dd>
-        <dt>Status</dt>
-        <dd>Live at <a href="https://timeworld.io/" target="_blank" rel="noopener">timeworld.io</a>,
-        with 18 luxury watch brands on board as partners</dd>
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>TimeWorld, freelance · 2023</dd></div>
+        <div><dt>My role</dt><dd>Freelance designer — the only UX on the team: strategy,
+        information architecture, design system, UI</dd></div>
+        <div><dt>What</dt><dd>TimeWorld — an app for watch collectors: horology news, direct
+        connections with brands, and a collector community</dd></div>
+        <div><dt>Outcome</dt><dd>Live at <a href="https://timeworld.io/" target="_blank" rel="noopener">timeworld.io</a>,
+        with 18 luxury watch brands on board as partners</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The brief: collectors are not just buyers</h2>
+    <div class="a-hero"><div class="hero-plain"><img src="media/TimeWorld/timeworld-showcase.png" width="1920" height="1080" alt="" loading="eager"></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-brief">The brief</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#design-system">Design system</a></li>
+          <li><a href="#by-hand">By hand</a></li>
+          <li><a href="#the-screens">The screens</a></li>
+          <li><a href="#outcome">Outcome</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-brief">
+          <p class="kicker">The brief</p>
+<h2>The brief: collectors are not just buyers</h2>
       <p class="lead">Watch collectors are a peculiar audience: their
       shopping journey is unique not only because of the multiple channels
       of purchase, but also the many touchpoints where they get their
@@ -70,8 +83,10 @@
       luxury maisons — the H.&nbsp;Moser&nbsp;&amp;&nbsp;Cie and HYT tier —
       would put their brand inside it. Luxury brands do not lend their names
       to interfaces that feel cheap. The design was the pitch.</p>
-
-      <h2>Strategy before screens</h2>
+        </section>
+        <section class="a-sec" id="strategy">
+          <p class="kicker">Strategy</p>
+<h2>Strategy before screens</h2>
       <p>As the only UX on the team, I owned the thinking, not just the
       drawing — and the thinking started with the co-founder, not with
       Figma. Together we mapped the collector&rsquo;s journey end to end —
@@ -104,8 +119,10 @@
       jobs — content (news), connection (brands), and community (collectors)
       — and a solo-designed product that tries to do three things without a
       spine becomes three apps in a trench coat.</p>
-
-      <h2>A design system from scratch — defining what luxury looks like</h2>
+        </section>
+        <section class="a-sec" id="design-system">
+          <p class="kicker">Design system</p>
+<h2>A design system from scratch — defining what luxury looks like</h2>
       <p>A luxury audience reads visual language the way collectors read a
       dial — so the visual direction couldn&rsquo;t be borrowed from any toolkit.
       It had to be <em>researched</em>. I studied how the maisons present
@@ -172,15 +189,19 @@
       interaction states — defined once, documented in the file, and reused
       everywhere. Built from zero, because for this audience the visual
       language <em>is</em> the product&rsquo;s credibility.</p>
-
-      <h2>Made by hand, before AI</h2>
+        </section>
+        <section class="a-sec" id="by-hand">
+          <p class="kicker">By hand</p>
+<h2>Made by hand, before AI</h2>
       <p>This was 2023 — before AI-assisted design workflows. Every flow,
       every component state, every piece of the system was drawn, specified,
       and documented manually. I include it in this portfolio partly for
       that reason: it&rsquo;s the control group. The craft underneath my current
       AI-accelerated work was built here, the slow way.</p>
-
-      <h2>The screens</h2>
+        </section>
+        <section class="a-sec" id="the-screens">
+          <p class="kicker">The screens</p>
+<h2>The screens</h2>
       <p>The system in use across the product — editorial, catalog, community,
       and collection, all carrying the same restraint.</p>
 
@@ -194,8 +215,10 @@
         <figure><img src="media/TimeWorld/Timeworld_club.jpg" alt="TimeWorld club screen: a collector community space with discussion and members." loading="lazy"><figcaption>Clubs — community as a first-class feature.</figcaption></figure>
         <figure><img src="media/TimeWorld/Timeworld_event.jpg" alt="TimeWorld event detail screen: a horology event with date, venue and attendance." loading="lazy"><figcaption>Events — where the community meets offline.</figcaption></figure>
       </div>
-
-      <h2>Outcome</h2>
+        </section>
+        <section class="a-sec" id="outcome">
+          <p class="kicker">Outcome</p>
+<h2>Outcome</h2>
       <div class="figure zoom">
         <img src="media/TimeWorld/timeworld-showcase.png" alt="TimeWorld design showcase: app screens for editorial articles, the Singapore Watch Club community chat, the Datejust catalog with brands and retailers, wishlist, and event details — in a gold-accented editorial visual language.">
         <p class="figcap">The shipped design language across the product:
@@ -212,15 +235,19 @@
         <li>A documented, from-scratch design system that let a tiny team
         ship consistently without a design department.</li>
       </ul>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>A design system is a strategy decision disguised as a deliverable.
       Build-from-scratch versus customize-a-toolkit isn&rsquo;t a matter of
       ambition — it&rsquo;s a matter of what the audience reads into every pixel.
       Collectors and maisons read craft; that&rsquo;s worth building for. And
       working solo for a luxury client is the best craft training there is:
       nobody reviews your kerning, but everybody feels it.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-phone.html"><span class="dir">Previous</span>Designing a phone number component for global users</a>
@@ -238,5 +265,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,34 +31,44 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · Service design</p>
+    <div class="a-head">
+      <p class="kicker">Service design</p>
       <h1>PIAS: an advisor-facing financial planning&nbsp;tool</h1>
-      <p class="sub">A tablet and web service for financial advisors who sit
+      <p class="a-sub">A tablet and web service for financial advisors who sit
       face to face with clients — where the screen is not an interface so
       much as a conversation between two people.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Senior UX designer — end to end: research, concept design,
-        visual design, concept testing</dd>
-        <dt>When</dt>
-        <dd>2018–2019</dd>
-        <dt>What</dt>
-        <dd>A financial planning tool (tablet + web) for advisors at PIAS,
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Aviva Digital, for PIAS · 2018–2019</dd></div>
+        <div><dt>My role</dt><dd>Senior UX designer — end to end: research, concept design,
+        visual design, concept testing</dd></div>
+        <div><dt>What</dt><dd>A financial planning tool (tablet + web) for advisors at PIAS,
         an independent financial advisory in Singapore — designed while I
-        was at Aviva Digital, PIAS&rsquo;s partner</dd>
-        <dt>Outcome</dt>
-        <dd>An advisor-facing tool designed for real client conversations —
+        was at Aviva Digital, PIAS&rsquo;s partner</dd></div>
+        <div><dt>Outcome</dt><dd>An advisor-facing tool designed for real client conversations —
         replacing gap-ridden vendor screens with a researched, tested
-        concept</dd>
+        concept</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The brief: two users, one screen</h2>
+    <div class="a-hero"><div class="hero-plain"><img src="media/PIAS/pias-cover-ipad.jpg" width="896" height="688" alt="" loading="eager"></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-brief">The brief</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#the-concept">The concept</a></li>
+          <li><a href="#testing">Testing</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-brief">
+          <p class="kicker">The brief</p>
+<h2>The brief: two users, one screen</h2>
       <p class="lead">A financial advisor&rsquo;s tablet is unusual among
       enterprise tools: two people look at it at once. The advisor drives
       it; the client judges it. If the screen confuses the client, the
@@ -67,8 +79,10 @@
       because the tablet is a single touchpoint in a face-to-face meeting
       and had to serve the conversation around it, not just the advisor
       driving it.</p>
-
-      <h2>Research: watch the real conversation</h2>
+        </section>
+        <section class="a-sec" id="research">
+          <p class="kicker">Research</p>
+<h2>Research: watch the real conversation</h2>
       <p>Two methods carried the discovery. First, a stakeholder workshop
       walked through the existing vendor screens together and named every
       gap and problem in them — turning scattered frustrations into a
@@ -92,8 +106,10 @@
         performing real tasks and talking through what they were doing while
         doing it.</p>
       </div>
-
-      <h2>The concept: adjust the levers, watch the plan respond</h2>
+        </section>
+        <section class="a-sec" id="the-concept">
+          <p class="kicker">The concept</p>
+<h2>The concept: adjust the levers, watch the plan respond</h2>
       <p>The design put the client&rsquo;s life at the top — age, family, income,
       assets, mortgage, dependants, current coverage — as adjustable
       sliders, so the advisor could tune the profile live during the
@@ -111,21 +127,27 @@
         the left, the responding plans with projections and social proof on
         the right.</p>
       </div>
-
-      <h2>Test the concept, not just the screens</h2>
+        </section>
+        <section class="a-sec" id="testing">
+          <p class="kicker">Testing</p>
+<h2>Test the concept, not just the screens</h2>
       <p>Each concept went in front of users to test whether they could
       understand its structure, affordances, and design elements — before
       any build. For a tool whose audience includes financially anxious
       laypeople, comprehension testing <em>is</em> the usability testing.</p>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>Designing for two users on one screen is its own discipline: the
       advisor needs speed and control, the client needs legibility and
       calm, and every element serves both or fails one. And social proof is
       powerful medicine with a narrow dose — one honest reference point
       reassures; more than that persuades, and persuasion is exactly what an
       independent advisor must not appear to do.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-foxsports.html"><span class="dir">Previous</span>Fox Sports Asia: an end-to-end responsive site redesign</a>
@@ -143,5 +165,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

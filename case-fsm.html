@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Field Service Management: designing both sides of a service loop — Boyi Yang</title>
+  <title>NetSuite Field Service Management — Boyi Yang</title>
   <meta name="description" content="Case study: NetSuite Field Service Management — a technician on a mobile app and a scheduler on a web board sharing one job. Service blueprinting and end-to-end journey mapping across technician, scheduler and customer touchpoints; a hands-on redesign of the mobile app around the technician's day on the NetSuite design system; and a concept for an AI agent on both sides of the loop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,69 +31,73 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · Service design</p>
-      <h1>Field Service Management: designing both sides of a service&nbsp;loop</h1>
-      <p class="sub">A customer reports a fault; a scheduler in the office
-      and a technician in the field share the job on one record. I redesigned
-      the mobile app around the technician&rsquo;s day, and asked where an AI
-      agent belongs among the three.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>UX Manager, hands-on &mdash; led the mobile redesign with one
-        designer</dd>
-        <dt>When</dt>
-        <dd>2026 · Oracle NetSuite</dd>
-        <dt>Context</dt>
-        <dd>NetSuite Field Service Management: built on NextService, acquired
-        with Next Technik in October 2023, launched in Singapore and the
-        Philippines in April 2025 &mdash; a Scheduler for the office and a
-        mobile app for the field</dd>
-        <dt>Scope</dt>
-        <dd>Service blueprint and end-to-end journey of the technician,
-        scheduler and customer; mobile app redesign &mdash; navigation,
-        interface, usability, and migration onto the NetSuite design system
-        and brand; plus a concept for an AI agent on both sides of the
-        service</dd>
-        <dt>Methods</dt>
-        <dd>Service blueprinting &middot; End-to-end journey mapping &middot;
-        Multi-touchpoint service design &middot; Design systems</dd>
+    <div class="a-head">
+      <p class="kicker">Service design</p>
+      <h1>NetSuite Field Service Management</h1>
+      <p class="a-sub">End-to-end service design, a mobile experience redesign, and an AI agent concept
+      for the office and the field.</p>
+      <dl class="a-meta">
+        <div><dt>Company</dt><dd>Oracle NetSuite &middot; 2025&ndash;2026</dd></div>
+        <div><dt>My role</dt><dd>UX Manager, hands-on<br>Led the mobile redesign with one designer</dd></div>
+        <div><dt>Output</dt><dd>Blueprint, journey map, mobile app, Scheduler and AI agent concept</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>One job, three people, one record</h2>
-      <p class="lead">Field service is a service design problem before it is
-      a screen design problem. It begins and ends with a customer: a machine
-      fails, they report it, they wait, they accept a quote, they sign off the
-      work and say how it went. Between the request and the signature, the
-      work happens in two places that depend on each other. In the office, an operator assigns jobs on NetSuite&rsquo;s
-      Scheduler board &mdash; by skill, proximity, priority and the asset
-      being serviced. In the field, a technician works the job on a phone:
-      where to go, who the customer is, what the asset&rsquo;s history says,
-      which parts went in, what the customer signed. NetSuite is the record
-      they share.</p>
-      <p>So this was a multi-touchpoint, multi-persona service, not an app
-      to redesign. The product came to NetSuite through an acquisition and
-      still looked and behaved like the company it came from. Our
-      team&rsquo;s remit was the whole service: one NetSuite brand across
-      office and field, and a better experience end to end. We worked from
-      the outside in &mdash; a blueprint of the whole service, the day of
-      each person in it, then the technician&rsquo;s app redesigned around
-      that day, the Scheduler restyled, the design system applied to both,
-      and, as a concept, an AI agent behind them. The blueprint was not a
-      deliverable; it was how we saw the app as one touchpoint among
-      three.</p>
+    <div class="a-hero" role="img" aria-label="The redesigned technician app on a phone, in front of the operator's Scheduler board and map. Sample data.">
+      <div class="hero-fsm">
+        <div class="win"><img src="media/FSM/concept-scheduler-1-3-poster.jpg" width="1280" height="720" alt=""></div>
+        <div class="ph"><img src="media/FSM/fsm-list-after.jpg" width="375" height="856" alt=""></div>
+      </div>
+    </div>
 
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#mobile">Part 1 &middot; Mobile app</a></li>
+          <li><a href="#agent">Part 2 &middot; AI agent</a></li>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#next">What&rsquo;s next</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main">
+        <section class="a-sec" id="background">
+          <p class="kicker">Background</p>
+          <h2>NetSuite &amp; Field Service Management</h2>
+          <p>NetSuite is Oracle&rsquo;s business management platform (ERP): finance, operations,
+          customers, inventory and day-to-day processes in one system. Oracle acquired the Australian
+          company behind NextService, a field service product, in October 2023; it launched in Singapore
+          and the Philippines in April 2025, still looking and behaving like the company it came from.</p>
+          <p>As UX Manager I led the redesign of the technician&rsquo;s mobile app hands-on, with one
+          designer, and mapped the whole service: the customer, the technician, the operator and the
+          record behind them. The field research and the first release were the team&rsquo;s work,
+          before me.</p>
+        </section>
+
+        <section class="a-sec" id="overview">
+          <p class="kicker">Overview</p>
+          <h2>The service, end to end</h2>
+          <p>Field service runs in eight steps, from a service request to follow-up. NetSuite&rsquo;s
+          customers here span industrial machinery, medical equipment, commercial kitchens, construction,
+          HVAC and refrigeration, agricultural machinery and facilities management.</p>
       <div class="figure wide lifecycle">
         <img src="media/FSM/lifecycle-8-steps@2x.png" width="3456" height="760" alt="The field-service lifecycle in eight cards: 01 Service request, a customer reports a fault or preventive maintenance raises the job (customer); 02 Job planning, priority, skills, parts and entitlement are set on the case (operator); 03 Scheduling and dispatch, a technician is assigned by availability, skills and location (operator, technician); 04 Preparation, the technician reviews the asset's history and checks parts on the van (technician); 05 On-site execution, the work is done and time, photos, materials and sign-off are captured (technician, customer); 06 Job completion, labour, parts used and status land in NetSuite and the board updates (technician, operator); 07 Billing, hours are approved and the invoice is raised from the recorded work (operator, finance); 08 Reporting, productivity, SLA compliance, first-time fix and profitability (operator). Each card shows the photo of the person involved." loading="lazy">
         <p class="figcap">The field-service lifecycle, end to end: eight steps
         and who is in each. The blueprint below is this loop in detail.</p>
       </div>
-
+          <h3>One job, three people, one record</h3>
+          <div class="a-cards three">
+            <div><b>Customer</b><p>On site, by phone and SMS. A machine fails; they report it, wait for a slot, accept the quote, sign off the work and say how it went.</p></div>
+            <div><b>Technician</b><p>On the mobile app, in the field. Works the job on a phone: where to go, who the customer is, what the asset&rsquo;s history says, which parts went in, what the customer signed.</p></div>
+            <div><b>Operator</b><p>On the Scheduler, in the office. Assigns jobs by skill, proximity, priority and the asset, and handles the day&rsquo;s changes.</p></div>
+          </div>
+          <p>NetSuite is the shared record that keeps the work moving between them. When a technician
+          starts, logs or closes a job, the operator&rsquo;s day moves; when the operator reassigns, the
+          technician must see it before driving. Most of what makes the service feel good or bad lives in
+          those handoffs.</p>
       <div class="figure wide diagram paper scroll">
         <img src="media/FSM/service-blueprint-faf9f7@2x.png?v=20261101c" width="2288" height="1300" alt="Service blueprint in four stages — Prepare, Arrive and diagnose, Perform, Complete — with four lanes: the customer on top (reports a fault, accepts the diagnosis and quote, waits on site, signs off and rates the visit), the technician on the mobile app, the operator on the Scheduler, and NetSuite as the shared record. Dashed lines separate the lanes and accent arrows mark the handoffs: visit confirmed, diagnosis and quote, signature between customer and technician; assignment, job started, parts and status, completed between technician and operator; work order, inventory and labour, billing and next service into the record.">
         <p class="figcap">The service blueprint I worked from. The customer
@@ -100,26 +106,18 @@
         all three. The accent arrows are the handoffs; the research findings
         cluster around them.</p>
       </div>
+        </section>
 
-      <h2>Redesigning the technician&rsquo;s mobile app: starting from the research</h2>
-      <p>The team&rsquo;s field research &mdash; interviews with technicians
-      across service companies and an end-to-end journey map of a
-      technician&rsquo;s day &mdash;
-      had already named where the first release of the app got in the way.
-      Technicians could not see work far enough ahead, so the week began
-      with surprises. They waited for the task list to load before anything
-      useful showed. Internal notes were missing from a job&rsquo;s history,
-      so they called the office or the previous technician. Materials went
-      onto a job one item at a time. And some did not trust that a
-      completed job had saved, so they emailed their own notes to
-      themselves as a backup.</p>
-      <p>Read as a service enhancement rather than as a list of interface bugs, those
-      are three failures of the loop: the office&rsquo;s plan does not reach
-      the field early enough, the progress of work is slowed by the record,
-      and the field&rsquo;s work does not reliably reach the office.
-      <strong>Visibility, speed and sync confidence</strong> became the brief for the
-      redesign.</p>
+        <section class="a-sec" id="mobile">
+          <p class="kicker">Part 1 &middot; Mobile app</p>
+          <h2>Redesigning the mobile app: the technician&rsquo;s side of the service</h2>
 
+          <h3>What our field research found</h3>
+          <p>The team&rsquo;s interviews and journey map had named where the first release got in the way.
+          Technicians could not see work far enough ahead, waited for the task list to load, called the
+          office because internal notes were missing from a job&rsquo;s history, added materials one item
+          at a time, and emailed notes to themselves because they did not trust a completed job had saved.
+          Each one is a handoff that failed, not a screen.</p>
       <div class="figure wide diagram paper scroll">
         <img src="media/FSM/technician-journey@2x.png" width="2288" height="544" alt="A technician's day in four stages — Prepare, Arrive and diagnose, Perform, Complete — with the five research findings placed where they bite: can't see work far enough ahead (visibility); waits for the task list to load (speed); internal notes missing from job history (visibility); materials added one item at a time (speed); doesn't trust that the completed job saved (sync confidence).">
         <p class="figcap">The end-to-end journey of a day in the field, with
@@ -127,66 +125,76 @@
         screen that failed.</p>
       </div>
 
-      <div class="screens pairs phones">
-        <p class="step-label">Task list &mdash; before and after</p>
-        <figure><div class="phone"><img src="media/FSM/fsm-list-before.jpg" width="375" height="856" alt="Before: the acquired app's task list — a dark screen of dense rows, each a long job code with the customer line beneath it, times down the left, no priority or status visible." loading="lazy"></div><figcaption>Before</figcaption></figure>
-        <figure><div class="phone"><img src="media/FSM/fsm-list-after.jpg" width="375" height="856" alt="After: the redesigned task list in NetSuite's design system — jobs grouped by day as cards, each with a priority chip, time window, title, task number, a note from the office and a tappable address, with search, filters and a sync control above." loading="lazy"></div><figcaption>After</figcaption></figure>
-        <p class="step-label">Task details &mdash; before and after</p>
-        <figure><div class="phone"><img src="media/FSM/fsm-details-before.jpg" width="375" height="856" alt="Before: the acquired app's task screen — a dark page of labelled fields and reference numbers, Start and Complete buttons in the middle, then a long undifferentiated list of sub-records." loading="lazy"></div><figcaption>Before</figcaption></figure>
-        <figure><div class="phone"><img src="media/FSM/fsm-details-after.jpg" width="375" height="856" alt="After: the redesigned task details — priority and status at the top, time, case type, the case details in plain text, task number and type, a tappable address, Start and Complete actions, then the sub-records as a scannable list with icons: gate form, contacts, job safety, repair record, sales order, history, time, job status, vendor bills, remaining balance, job-site checklist." loading="lazy"></div><figcaption>After</figcaption></figure>
+          <h3>The redesign focus: navigation, information structure, branding</h3>
+          <ol class="a-steps">
+            <li><div><b>Navigate the day, not the data model</b><span>Today&rsquo;s jobs, the job in front of me, what is left to close. Records sit one tap inside the job.</span></div></li>
+            <li><div><b>A job view that answers questions in order</b><span>What and how urgent; where and who; which asset and what happened last time; what to record; what is left.</span></div></li>
+            <li><div><b>Fewer steps where the pressure is</b><span>Capture rebuilt for fewer taps, with the biggest cut in adding materials.</span></div></li>
+            <li><div><b>Make the system&rsquo;s state honest</b><span>Saved, syncing, unsaved in plain words; completing a job gets an explicit confirmation.</span></div></li>
+            <li><div><b>Built for the field, not the desk</b><span>Light and dark mode, scannable hierarchy, large targets, legibility in glare.</span></div></li>
+            <li><div><b>One product, one brand</b><span>Moved onto NetSuite&rsquo;s design system so an acquired product stopped looking acquired.</span></div></li>
+          </ol>
+
+          <h3>Task list (homepage)</h3>
+          <figure class="a-fig ba" id="fig-list" data-state="after">
+            <div class="panel">
+              <div class="ba-tabs"><button type="button" data-state="before" aria-pressed="false">Before</button><button type="button" data-state="after" aria-pressed="false">After</button><button type="button" data-state="dark" aria-pressed="false">Dark mode</button></div>
+              <div class="ba-body"><div class="ba-stage"><div class="shot"><img data-s="before" src="media/FSM/fsm-list-before.jpg" alt="Before: the acquired app's task list — a dark screen of dense rows, each a long job code with the customer line beneath it, times down the left, no priority or status visible." loading="lazy"><img data-s="after" src="media/FSM/fsm-list-after.jpg" alt="After: the redesigned task list in NetSuite's design system — jobs grouped by day as cards, each with a priority chip, time window, title, task number, a note from the office and a tappable address, with search, filters and a sync control above." loading="lazy"><img data-s="dark" src="media/FSM/fsm-list-after-dark.jpg" alt="After, in dark mode: the same task list with dark cards and light text, for work in a dark van or at night." loading="lazy"></div></div><div class="ba-notes"><ul data-s="before"><li>Every row has the same weight; nothing says what matters first.</li><li>No date: only the next two days are visible.</li><li>Poor readability: small type and low colour contrast.</li></ul><ul data-s="after"><li>Jobs grouped by day as cards, with a priority chip and time window.</li><li>The operator&rsquo;s note travels with the job, so the plan reaches the field with its reasons.</li><li>A tappable address and a sync control above the list: the first question is where, the second is whether this is current.</li><li>NetSuite&rsquo;s design system and brand.</li></ul><ul data-s="dark"><li>Light and dark mode, for the different places technicians work.</li><li>The same hierarchy and contrast in both.</li></ul></div></div>
+            </div>
+            <figcaption>Design mockups with sample data. Customer details in the acquired app&rsquo;s screen are blurred.</figcaption>
+          </figure>
+
+          <h3>Job view: reference numbers first, then questions in order</h3>
+          <figure class="a-fig ba" id="fig-job" data-state="after">
+            <div class="panel">
+              <div class="ba-tabs"><button type="button" data-state="before" aria-pressed="false">Before</button><button type="button" data-state="after" aria-pressed="false">After</button></div>
+              <div class="ba-body"><div class="ba-stage"><div class="shot"><img data-s="before" src="media/FSM/fsm-details-before.jpg" alt="Before: the acquired app's task screen — a dark page of labelled fields and reference numbers, Start and Complete buttons in the middle, then a long undifferentiated list of sub-records." loading="lazy"><img data-s="after" src="media/FSM/fsm-details-after.jpg" alt="After: the redesigned task details — priority and status at the top, time, case type, the case details in plain text, task number and type, a tappable address, Start and Complete actions, then the sub-records as a scannable list with icons: gate form, contacts, job safety, repair record, sales order, history, time, job status, vendor bills, remaining balance, job-site checklist." loading="lazy"></div></div><div class="ba-notes"><ul data-s="before"><li>Poor information hierarchy: nothing says which element matters more; ambiguous icons.</li><li>Poor readability: small type and low colour contrast.</li></ul><ul data-s="after"><li>Priority and status at the top; time, case type and the case details in plain text.</li><li>A tappable address, then Start and Complete where the thumb is.</li><li>Service history and internal notes moved into the sequence, so calling the previous technician stopped being the fastest path.</li><li>Sub-records as a scannable list: gate form, contacts, job safety, repair record, sales order, history, time.</li></ul></div></div>
+            </div>
+            <figcaption>Design mockups with sample data. Customer details in the acquired app&rsquo;s screen are blurred.</figcaption>
+          </figure>
+        </section>
+
+        <section class="a-sec" id="agent">
+          <p class="kicker">Part 2 &middot; AI agent</p>
+          <span class="a-note">Concept, 2026 &middot; not shipped</span>
+          <h2>Reimagining the service with an AI agent</h2>
+          <p>The obvious question, where can we add AI to this app, was the wrong one. The service question
+          was better: which moments in this loop are heavy, repetitive or anxious, and whom should an agent
+          serve? The answer was both sides of the office&ndash;field loop, one agent per persona; the
+          customer hears from it only through what those people decide or policy allows.</p>
+
+          <h3>One agent per persona</h3>
+          <div class="a-cards">
+            <div><b>For the technician: a field assistant at the moment of work</b><p>A brief for tomorrow&rsquo;s jobs drawn from history and notes. Capture by voice or photo, turned into a structured record of parts, labour and readings. A nudge for what is left to close, and sync status in plain language.</p></div>
+            <div><b>For the operator: a dispatch assistant for the day&rsquo;s changes</b><p>When a job overruns or a part arrives early, it proposes reassignments that respect skills, location, parts on hand and the customer&rsquo;s window, explains why, and leaves the decision to the scheduler.</p></div>
+          </div>
+          <p class="a-quote">The agent proposes; the person decides. The more a mistake would cost, the more the person sees.</p>
+
+          <h3>Who decides: six questions, five levels, every moment on the blueprint</h3>
+          <div class="a-two">
+            <ol class="a-steps">
+              <li><div><b>Consequences</b><span>Does the act commit something outside the system: a promise, a record, money?</span></div></li>
+              <li><div><b>Accountability</b><span>Is it a formal act only a person may perform?</span></div></li>
+              <li><div><b>Customer touchpoint</b><span>Does it reach the customer directly, and does policy allow it to go unattended?</span></div></li>
+              <li><div><b>Reach</b><span>Does it change someone else&rsquo;s plan or the shared record?</span></div></li>
+              <li><div><b>Confidence</b><span>Is the agent&rsquo;s input complete and trusted, and is there a single best answer?</span></div></li>
+              <li><div><b>Reversibility</b><span>Can it be undone at no cost to anyone?</span></div></li>
+            </ol>
+            <ol class="a-steps levels">
+              <li><div><b>Human only</b><span>A formal act of record or acceptance. The agent prepares, never acts.</span></div></li>
+              <li><div><b>Inform, human decides</b><span>The agent is not sure of the facts. Context and risks, no recommendation.</span></div></li>
+              <li><div><b>Propose options</b><span>More than one defensible answer: two or three options with the trade-offs.</span></div></li>
+              <li><div><b>Propose one, one-tap confirm</b><span>One recommendation or draft, accepted or edited in place.</span></div></li>
+              <li><div><b>Act</b><span>Reversible or already decided. Undo when hands are free; a log entry when they are not.</span></div></li>
+            </ol>
+          </div>
+      <div class="figure wide tree">
+        <video data-src="media/FSM/autonomy-tree.mp4" poster="media/FSM/autonomy-tree-poster.jpg" width="1280" height="576" loop muted playsinline disablepictureinpicture preload="none" aria-label="Recording of the interactive decision tree. Scenario cards wait in a dock on the left, grouped by stage of the day. One at a time, each card travels through six question columns — consequences, accountability, customer touchpoint, reach, confidence, reversibility — along green yes lines and red no lines, and lands on one of five autonomy-level cards on the right, from human only to act."></video>
+        <p class="figcap">Who decides? Every scenario leaves the dock on the
+        left, is routed through the six questions and lands on one of five
+        autonomy levels on the right. Built as an interactive prototype;
+        shown here as a recording.</p>
       </div>
-      <p class="figcap">Design mockups for the redesign, with sample data. Customer details in the acquired app&rsquo;s screens are blurred.</p>
-
-      <div class="compare">
-        <p class="step-label">Before and after, at a glance</p>
-        <table>
-          <thead>
-            <tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Task list</th><td>Every job a code, every row the same weight; nothing signals priority.</td><td>Cards show priority, time window, the office&rsquo;s note and the address at a glance.</td></tr>
-            <tr><th scope="row">Task details</th><td>Reference numbers first; a flat list of sub-records to hunt through.</td><td>Job context first, in working order; each record one tap away and clearly named.</td></tr>
-            <tr><th scope="row">Capture flow</th><td>Separate forms for parts, labour, photos and signature; materials added one at a time.</td><td>One capture flow; materials picked as a group; fewer taps to close a job.</td></tr>
-            <tr><th scope="row">Status</th><td>Ambiguous icons; no clear confirmation that work was saved or sent.</td><td>Plain words &mdash; saved on device, syncing, confirmed &mdash; and an explicit confirmation on completion.</td></tr>
-            <tr><th scope="row">Visual language</th><td>The acquired company&rsquo;s design system, on the board and the app alike.</td><td>NetSuite&rsquo;s design system and brand; field and office read as one product.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-
-      <h2>Reimagining the service with an agent</h2>
-      <p class="note">Concept, 2026. Not shipped. The AI service design
-      covers the whole loop; what follows is one slice of it.</p>
-      <p>NetSuite was moving AI across the platform at the time, and the
-      obvious question &mdash; where can we add AI to this app &mdash; was
-      the wrong one. The service question was better: which moments in this
-      loop are heavy, repetitive or anxious, and whom should an agent serve?
-      The answer was both sides of the office&ndash;field loop, one agent per
-      persona. The customer gets no agent of their own: they hear from the
-      service in plain messages that a person released or policy
-      allowed.</p>
-      <p><strong>For the technician, a field assistant at the moment of
-      work.</strong> A brief for tomorrow&rsquo;s jobs drawn from history and
-      notes. Capture by voice or photo, turned into a structured record of
-      parts, labour and readings. A nudge for what is left to close, and
-      sync status in plain language. The agent carries the admin so the
-      technician stays on the customer and the equipment.</p>
-      <p><strong>For the operator, a dispatch assistant for the day&rsquo;s
-      changes.</strong> When a job overruns or a part arrives early, it
-      proposes reassignments that respect skills, location, parts on hand
-      and the customer&rsquo;s window, explains why, and leaves the decision
-      to the scheduler. It closes the loop the other way, too: a completed
-      record updates the board without a phone call.</p>
-      <p><strong>The framework: who proposes, who decides.</strong> The
-      principle came from <a href="case-ai.html">NetSuite&rsquo;s AI UX
-      patterns work</a>: the agent proposes, the person decides, and the
-      more a mistake would cost, the more the person sees &mdash; quiet help
-      for small reversible steps, explicit confirmation where a wrong move
-      costs money or a customer. Applied to the blueprint, every moment gets
-      the same questions, and the answers set how much the agent may do on
-      its own. The balance shifts from moment to moment, and that shift is
-      the design.</p>
-
       <div class="figure wide diagram paper scroll">
         <img src="media/FSM/service-blueprint-agent@2x.png?v=20261101g" width="8800" height="3880" alt="End-to-end service blueprint with the agent in it. Eleven phases from Request to Follow-up, grouped into before the visit, the day, and after. Rows: measures, evidence, customer journey, line of interaction, frontstage (technician actions, mobile app), line of visibility, backstage actions (operator, agent), line of internal interaction, support processes. One box per step; terracotta arrows for customer and frontstage hand-offs, teal arrows for backstage and support hand-offs." loading="lazy">
         <p class="figcap">The whole loop with the agent in it: every step for
@@ -197,44 +205,16 @@
         is the slice shown after it. Click to enlarge.</p>
       </div>
 
-      <p>To make that balance explicit rather than a matter of taste, I
-      graded every moment on the blueprint &mdash; across the technician,
-      the operator, the customer and the agent&rsquo;s own backstage work
-      &mdash; with the same six questions in the same order.
-      Does the act commit something outside the system: a promise, a record,
-      money? Is it a formal act only a person may perform? Does it reach the
-      customer directly, and does policy allow it to go unattended? Does it
-      change someone else&rsquo;s plan? Is the agent&rsquo;s input complete
-      and trusted, and is there a single best answer? Can it be undone at no
-      cost? Each moment lands on one of five levels: the person acts alone;
-      the agent informs and the person decides; the agent offers options
-      with the trade-offs; the agent proposes one answer for a one-tap
-      confirm; or the agent acts, with undo when hands are free and a log
-      entry when they are not.</p>
-
-      <div class="figure wide tree">
-        <video data-src="media/FSM/autonomy-tree.mp4" poster="media/FSM/autonomy-tree-poster.jpg" width="1280" height="576" loop muted playsinline disablepictureinpicture preload="none" aria-label="Recording of the interactive decision tree. Scenario cards wait in a dock on the left, grouped by stage of the day. One at a time, each card travels through six question columns — consequences, accountability, customer touchpoint, reach, confidence, reversibility — along green yes lines and red no lines, and lands on one of five autonomy-level cards on the right, from human only to act."></video>
-        <p class="figcap">Who decides? Every scenario leaves the dock on the
-        left, is routed through the six questions and lands on one of five
-        autonomy levels on the right. Built as an interactive prototype;
-        shown here as a recording.</p>
-      </div>
-
-      <h3>A slice of the redesign: the mid-day change</h3>
-      <p>One slice, end to end: an urgent job arriving when nobody is
-      free, followed across all three touchpoints &mdash; the
-      operator&rsquo;s Scheduler, the technician&rsquo;s phone and the
-      customer&rsquo;s text message. Multi-touchpoint service design in
-      miniature: one event, three people, three surfaces, one record. Each
-      step lands on a different level of the tree above, and the level is
-      named on each step.</p>
+          <h3>The mid-day change: how AI helps with urgent job requests</h3>
+          <p>One slice of the loop, end to end: an urgent job arriving when nobody is free, across the
+          operator&rsquo;s Scheduler, the technician&rsquo;s phone and the customer&rsquo;s text message.</p>
       <div class="stages-gallery">
         <figure class="stage stage-wide" id="stage-scheduler">
           <video data-src="media/FSM/concept-scheduler-1-3.mp4" poster="media/FSM/concept-scheduler-1-3-poster.jpg" width="1280" height="720" loop muted playsinline disablepictureinpicture preload="none" aria-label="Scheduler prototype, steps one to three. The dispatcher's board and map fill the screen; the agent's panel opens on the right with an urgent same-day request from a VIP customer. The agent reports that no technician is free but two are on maintenance jobs the customer has not confirmed, lays both out as options with pros and cons, and the dispatcher taps Assign on one. The panel confirms the reassignment and later reports that the technician has accepted and is on the way."></video>
           <figcaption>
             <div class="stage-steps">
               <div class="stage-step" id="stage-sense">
-                <span class="stage-num">1</span><strong>Sense.</strong>
+                <span class="stage-num">1</span><strong>The operator receives an urgent request from a customer.</strong>
                 <span class="stage-side">Operator &middot; Scheduler &middot; agent looks, nothing changes</span>
                 An urgent same-day job for a VIP customer lands on the board
                 when no one is free. The agent reads the day and finds two
@@ -242,7 +222,7 @@
                 confirmed, so they can move.
               </div>
               <div class="stage-step" id="stage-propose">
-                <span class="stage-num">2</span><strong>Propose, in the open.</strong>
+                <span class="stage-num">2</span><strong>The AI proposes available technicians.</strong>
                 <span class="stage-side">Operator &middot; Scheduler &middot; level 2, options with trade-offs</span>
                 Both are offered with the trade-off stated: one is closer but
                 less experienced on this asset, the other further away but
@@ -251,7 +231,7 @@
                 lays out the choice and stops.
               </div>
               <div class="stage-step" id="stage-decide">
-                <span class="stage-num">3</span><strong>Decide.</strong>
+                <span class="stage-num">3</span><strong>The operator decides.</strong>
                 <span class="stage-side">Operator &middot; Scheduler &middot; the person&rsquo;s half of level 2</span>
                 The dispatcher assigns in one tap. The agent never assigns on
                 its own. What follows is already decided, so the agent moves
@@ -290,24 +270,30 @@
           </figcaption>
         </figure>
       </div>
-      <p>The other moments on the blueprint were redesigned the same way:
-      different balances of the same two verbs, which is the point. The
-      framework is the design; the screens are instances of it.</p>
+        </section>
 
-      <h2>What I learned</h2>
-      <p>Redesigning a live product is its own discipline. The research was
-      done; the work was to honour it, to make the app behave like the
-      journey map and the blueprint. Most of the value came from restraint:
-      removing steps, exposing the one piece of context a technician needed
-      at that moment, and making the system&rsquo;s state honest so people
-      stopped working around it.</p>
-      <p>The agent exploration taught me to start from the service, not the
-      model, and to settle the framework before the screens: decide, moment
-      by moment, who proposes and who decides, then let each screen be an
-      instance of that. Putting an agent on both sides of the loop, with a
-      person deciding, was the only version that respected how the work is
-      actually done &mdash; and it is the version I would build first.</p>
-    </article>
+        <section class="a-sec" id="summary">
+          <p class="kicker">Summary</p>
+          <h2>Start from the blueprint, settle the framework, then design the screens and messages</h2>
+          <ol class="a-steps">
+            <li><div><b>Blueprint first</b><span>Agents are actors in the service, not tools, so they belong in the frontstage and backstage plan. Give the agent a lane of its own, and the blueprint becomes the specification engineering and operations build from. Here: three people and one record, with an agent lane, an evidence lane and a measures lane.</span></div></li>
+            <li><div><b>Framework second</b><span>Gate autonomy by what a mistake would cost and whether it can be undone, and put the gates where the agent touches the world, not where it reasons. Here: six questions and five levels, every moment graded the same way.</span></div></li>
+            <li><div><b>Screens third, one decision at a time</b><span>Start with one repeated decision with clear owners, not an agent that manages everything, then design each person&rsquo;s moment on their own surface. Here: the mid-day change, with the operator deciding.</span></div></li>
+          </ol>
+        </section>
+
+        <section class="a-sec" id="next">
+          <p class="kicker">What&rsquo;s next</p>
+          <h2>What the project still needs: a way to measure success</h2>
+          <div class="a-cards three">
+            <div><b>Measure the gates</b><p>Track how often operators reject the agent&rsquo;s proposal at each level. Near zero means the gate is fatigue; high means the agent needs better inputs.</p></div>
+            <div><b>Trust as a success measure</b><p>Alongside satisfaction, measure trust and how often the agent completes a task without a person stepping in.</p></div>
+            <div><b>The operator&rsquo;s job changes</b><p>From dispatcher to approver. Design that role so it stays meaningful: the operator sees what is unusual and decides.</p></div>
+          </div>
+          <p class="a-quote">An agent should earn autonomy the way a new colleague does: by being checked, and by being right.</p>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-team.html"><span class="dir">Previous case</span>Building the system behind a high-performing design team</a>
@@ -325,5 +311,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

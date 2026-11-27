@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,35 +31,45 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Product work · UX consultancy</p>
+    <div class="a-head">
+      <p class="kicker">UX consultancy</p>
       <h1>BPI: a heuristic review of 16 banking&nbsp;sites</h1>
-      <p class="sub">A consultancy engagement with no design deliverable. The
+      <p class="a-sub">A consultancy engagement with no design deliverable. The
       output was a point of view: 189 findings across a bank&rsquo;s entire
       digital estate, rated by what each problem would cost a real user, and a
       roadmap for the redesign that followed.</p>
       <p class="figcap">Findings shown at pattern level. This review dates
       from 2016&ndash;2017; the sites have since been redesigned.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>UX designer &mdash; heuristic evaluation, cross-site analysis,
-        and the research-to-design roadmap; one of two evaluators</dd>
-        <dt>When</dt>
-        <dd>2016&ndash;2017, in two waves</dd>
-        <dt>Client</dt>
-        <dd>Bank of the Philippine Islands &mdash; one of the country&rsquo;s
-        oldest banks, with 16 separate public websites</dd>
-        <dt>Outcome</dt>
-        <dd>A prioritised, evidence-backed case for what the redesign had to
-        fix &mdash; and the sequence for getting there</dd>
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>MRM//McCann, for BPI · 2016–2017</dd></div>
+        <div><dt>My role</dt><dd>UX designer &mdash; heuristic evaluation, cross-site analysis,
+        and the research-to-design roadmap; one of two evaluators</dd></div>
+        <div><dt>Client</dt><dd>Bank of the Philippine Islands &mdash; one of the country&rsquo;s
+        oldest banks, with 16 separate public websites</dd></div>
+        <div><dt>Outcome</dt><dd>A prioritised, evidence-backed case for what the redesign had to
+        fix &mdash; and the sequence for getting there</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The brief: know what is broken before you redraw it</h2>
+    <div class="a-hero"><div class="hero-win"><div class="win"><img src="media/BPI/bpi-eg-homepage.jpg" width="1800" height="952" alt="" loading="eager"></div></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-brief">The brief</a></li>
+          <li><a href="#the-method">The method</a></li>
+          <li><a href="#the-scale">The scale</a></li>
+          <li><a href="#the-finding">The finding</a></li>
+          <li><a href="#the-next-move">The next move</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-brief">
+          <p class="kicker">The brief</p>
+<h2>The brief: know what is broken before you redraw it</h2>
       <p class="lead">BPI came to us ahead of a redesign. The bank had
       accumulated sixteen public websites over the years: a main portal plus
       separate properties for cards, loans, trading, asset management,
@@ -66,8 +78,10 @@
       <p>The job was a heuristic review &mdash; not to design anything, but to
       judge all sixteen against one consistent standard: what was wrong, how
       badly, and in what order to fix it.</p>
-
-      <h2>The method: six criteria, and severity defined by consequence</h2>
+        </section>
+        <section class="a-sec" id="the-method">
+          <p class="kicker">The method</p>
+<h2>The method: six criteria, and severity defined by consequence</h2>
       <p>A heuristic review is only as good as its framework. Without one,
       it degrades into a list of things a designer happens to dislike &mdash;
       which is easy for a client to dismiss, and rightly so. We fixed two
@@ -187,8 +201,10 @@
       <p class="nda-note">Screens are BPI&rsquo;s public sites as they stood in
       2016&ndash;2017, shown with the review&rsquo;s own annotations; the sites
       have since been redesigned.</p>
-
-      <h2>The scale of it</h2>
+        </section>
+        <section class="a-sec" id="the-scale">
+          <p class="kicker">The scale</p>
+<h2>The scale of it</h2>
       <p>The work ran in two waves &mdash; eleven smaller properties first,
       then a deeper review of the five core sites (Express Online, Cards,
       Loans, Trade, Asset Management) plus their behaviour on mobile.</p>
@@ -218,8 +234,10 @@
         represents a customer who may not complete the task at all. About half
         the estate was in that category.</p>
       </div>
-
-      <h2>The finding that mattered was not on any one site</h2>
+        </section>
+        <section class="a-sec" id="the-finding">
+          <p class="kicker">The finding</p>
+<h2>The finding that mattered was not on any one site</h2>
       <p>Reviewing sixteen properties the same way surfaced something no
       single-site audit would have caught: the worst problems lived in the
       spaces <em>between</em> the sites.</p>
@@ -248,8 +266,10 @@
       &ldquo;the site isn&rsquo;t responsive&rdquo; from a design preference into
       a business fact &mdash; and the evidence was already sitting there in
       Analytics for anyone willing to look.</p>
-
-      <h2>The consultancy&rsquo;s real deliverable: the next move</h2>
+        </section>
+        <section class="a-sec" id="the-next-move">
+          <p class="kicker">The next move</p>
+<h2>The consultancy&rsquo;s real deliverable: the next move</h2>
       <p>A findings report that ends at findings puts the hardest work back on
       the client. So the engagement closed with a roadmap rather than a verdict:
       an honest account of what we knew, what we still needed to learn, and what
@@ -269,8 +289,10 @@
       wireframes</p>
       <p>Research first, and slow on purpose. The argument was that the length
       of the research stage is what makes everything after it faster.</p>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>This is the only time I have spent this long on a pure heuristic review
       &mdash; and the only project in this portfolio where I designed nothing.
       What the client was paying for was not a list of problems; it was a way
@@ -289,7 +311,9 @@
       of is that we still landed it as something clear and logical, with advice at
       a strategic level: not just what was broken, but where the bank should go
       next.</p>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-pias.html"><span class="dir">Previous</span>PIAS: an advisor-facing financial planning tool</a>
@@ -307,5 +331,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>

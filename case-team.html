@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
+  <link rel="stylesheet" href="article.css?v=20261127c">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -16,7 +18,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="article">
   <main>
     <header class="site-header compact">
       <p class="logotype-small"><a href="index.html"><img src="media/Home/signature.png" alt="Boyi Yang" width="136" height="40"></a></p>
@@ -29,30 +31,46 @@
       </nav>
     </header>
 
-    <div class="case-head">
-      <p class="eyebrow">Case study 02 · Leadership</p>
+    <div class="a-head">
+      <p class="kicker">Leadership</p>
       <h1>Building the system behind a high-performing design&nbsp;team</h1>
-      <p class="sub">How I built the practices, capabilities, and
+      <p class="a-sub">How I built the practices, capabilities, and
       partnerships that helped a distributed design team raise its quality
       and influence — without making quality depend on me.</p>
-    </div>
-
-    <div class="tldr">
-      <dl>
-        <dt>Role</dt>
-        <dd>Design Lead (2022) → UX Manager (2025), JAPAC</dd>
-        <dt>Team</dt>
-        <dd>5 designers and researchers across Singapore and Hyderabad</dd>
-        <dt>Impact</dt>
-        <dd>Peer review became standard workflow and spread to two other
+      
+      <dl class="a-meta four">
+        <div><dt>Company</dt><dd>Oracle NetSuite · 2022–2026</dd></div>
+        <div><dt>My role</dt><dd>Design Lead (2022) → UX Manager (2025), JAPAC</dd></div>
+        <div><dt>Team</dt><dd>5 designers and researchers across Singapore and Hyderabad</dd></div>
+        <div><dt>Outcome</dt><dd>Peer review became standard workflow and spread to two other
         design teams · UX joined 100% of technical spike discussions ·
         designers expanded into facilitation, customer engagement, and
-        AI-enabled problem solving · PMs reported &ldquo;minimal rework&rdquo;</dd>
+        AI-enabled problem solving · PMs reported &ldquo;minimal rework&rdquo;</dd></div>
       </dl>
     </div>
 
-    <article class="prose">
-      <h2>The challenge</h2>
+    <div class="a-hero"><div class="hero-plain"><img src="media/team-systems-flow.jpg" width="1536" height="1024" alt="" loading="eager"></div></div>
+
+    <div class="a-body">
+      <nav class="a-toc" aria-label="In this project">
+        <p>In this project.</p>
+        <ol>
+          <li><a href="#the-challenge">The challenge</a></li>
+          <li><a href="#the-system">The system</a></li>
+          <li><a href="#quality">Quality</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#operations">Operations</a></li>
+          <li><a href="#influence">Influence</a></li>
+          <li><a href="#intervening">Intervening</a></li>
+          <li><a href="#what-changed">What changed</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ol>
+      </nav>
+
+      <article class="a-main prose">
+        <section class="a-sec" id="the-challenge">
+          <p class="kicker">The challenge</p>
+<h2>The challenge</h2>
       <p class="lead">When I became Design Lead in 2022, I inherited a
       talented team, but the system around them was thin.</p>
       <p>Critique depended on designers seeking feedback. Work was assigned
@@ -71,8 +89,10 @@
       </div>
       <p>Over the next four years, I focused on four interconnected systems:
       quality, learning, operations, and influence.</p>
-
-      <h2>The system I built</h2>
+        </section>
+        <section class="a-sec" id="the-system">
+          <p class="kicker">The system</p>
+<h2>The system I built</h2>
       <ul>
         <li><strong>01 · Quality — make quality a team
         responsibility.</strong> Embed critique and peer review into
@@ -97,9 +117,10 @@
       <p>The goal wasn&rsquo;t more process. It was to create an environment
       where good design could happen consistently without depending on
       individual heroics.</p>
-
-      <p class="sec-label">01 · Quality</p>
-      <h2>Make quality a team responsibility</h2>
+        </section>
+        <section class="a-sec" id="quality">
+          <p class="kicker">Quality</p>
+<h2>Make quality a team responsibility</h2>
       <p>Feedback was happening, but inconsistently. Designers had to
       actively seek it, or leads had to catch issues before development.</p>
       <p>I wanted quality to be built into how we worked.</p>
@@ -116,9 +137,10 @@
       it.</p>
       <p><strong>The shift:</strong> from a lead maintaining the quality bar
       to the team maintaining it together.</p>
-
-      <p class="sec-label">02 · Learning</p>
-      <h2>Make capability-building part of the work</h2>
+        </section>
+        <section class="a-sec" id="learning">
+          <p class="kicker">Learning</p>
+<h2>Make capability-building part of the work</h2>
       <p>Learning usually has to compete with delivery. I wanted it to be
       part of delivery instead.</p>
       <p>I built a regular learning rhythm through DADA, our
@@ -140,9 +162,10 @@
       capability: designers had moved from learning about AI to applying it
       with engineering and solution partners to solve a real customer
       problem.</p>
-
-      <p class="sec-label">03 · Operations</p>
-      <h2>Design the environment around the designers</h2>
+        </section>
+        <section class="a-sec" id="operations">
+          <p class="kicker">Operations</p>
+<h2>Design the environment around the designers</h2>
       <p>Some of the biggest constraints on design quality had little to do
       with craft.</p>
       <p>Historically, projects tended to be assigned by country. I shifted
@@ -167,9 +190,10 @@
       <p><strong>The shift:</strong> from managing individual assignments
       and problems to creating mechanisms that helped the team manage them
       more intentionally.</p>
-
-      <p class="sec-label">04 · Influence</p>
-      <h2>Move design upstream</h2>
+        </section>
+        <section class="a-sec" id="influence">
+          <p class="kicker">Influence</p>
+<h2>Move design upstream</h2>
       <p>A strong design team can still have limited impact if it&rsquo;s brought
       in after important decisions have already been made.</p>
       <p>Instead of repeatedly asking PMs to &ldquo;involve UX earlier,&rdquo; I
@@ -207,8 +231,10 @@
       <p><strong>The shift:</strong> from design receiving problems
       downstream to helping the organization frame and solve them
       upstream.</p>
-
-      <h2>Leadership also means knowing when to intervene</h2>
+        </section>
+        <section class="a-sec" id="intervening">
+          <p class="kicker">Intervening</p>
+<h2>Leadership also means knowing when to intervene</h2>
       <p>Building systems doesn&rsquo;t mean every decision needs a manager. In
       fact, my goal was the opposite: most decisions should move forward
       without me.</p>
@@ -226,8 +252,10 @@
       usability bar.</p>
       <p>Most days, I compromise early and often. The lesson wasn&rsquo;t to
       fight harder for design. It was to know which fights matter.</p>
-
-      <h2>What changed</h2>
+        </section>
+        <section class="a-sec" id="what-changed">
+          <p class="kicker">What changed</p>
+<h2>What changed</h2>
       <p>Over four years, practices that initially required active
       leadership increasingly became part of how the team operated.</p>
       <ul class="outcomes">
@@ -254,8 +282,10 @@
         toward the most promising outcomes.&rdquo;</p>
         <cite>— Senior Design Manager, Oracle</cite>
       </div>
-
-      <h2>What I learned</h2>
+        </section>
+        <section class="a-sec" id="reflection">
+          <p class="kicker">Reflection</p>
+<h2>What I learned</h2>
       <p>Early in my leadership journey, I thought maintaining a high
       quality bar meant staying closely involved in the work. Over time, I
       learned that this doesn&rsquo;t scale.</p>
@@ -277,7 +307,9 @@
         connections that allow good design to happen without depending on
         you.</p>
       </div>
-    </article>
+        </section>
+      </article>
+    </div>
 
     <nav class="case-nav" aria-label="Case studies">
       <a href="case-ai.html"><span class="dir">Previous case</span>Shaping AI UX at NetSuite</a>
@@ -295,5 +327,6 @@
 
   <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme"></button>
   <script src="script.js?v=20261101a"></script>
+  <script src="js/article.js?v=20261127b"></script>
 </body>
 </html>
