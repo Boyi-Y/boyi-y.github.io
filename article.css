@@ -227,3 +227,16 @@
 @keyframes blink { to { visibility: hidden; } }
 @media (max-width: 760px) { .stuck ol.notes { grid-template-columns: 1fr; } .stuck .pin { width: 18px; height: 18px; margin: -9px 0 0 -9px; font-size: 10px; line-height: 18px; } }
 @media (prefers-reduced-motion: reduce) { .stuck .lit, .stuck .flow span.now::before { animation: none; } }
+
+/* two ways in, one result (Kokorolab): prompt box above the pair it produced, then the vocabulary side by side */
+.fluency .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 32px); }
+.fluency .cols b { display: block; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.25; margin-bottom: 12px; }
+.fluency .box { background: #fff; border-radius: 12px; overflow: hidden; aspect-ratio: 672 / 338; display: flex; align-items: flex-start; box-shadow: 0 0 0 1px var(--panel-ink); }
+.fluency .box img { display: block; width: 100%; height: auto; }
+.fluency .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.fluency .pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.fluency table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 15px; line-height: 1.45; }
+.fluency th { text-align: left; font: 500 12px/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); padding: 0 12px 10px 0; }
+.fluency td { width: 50%; padding: 9px 12px 9px 0; border-top: 1px solid var(--rule-faint); vertical-align: top; }
+.fluency td code { font: 500 13.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 640px) { .fluency .cols { grid-template-columns: 1fr; gap: 32px; } }

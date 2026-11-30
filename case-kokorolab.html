@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=20261125a">
-  <link rel="stylesheet" href="article.css?v=20261127c">
+  <link rel="stylesheet" href="article.css?v=20261130">
   <script>
     (function () {
       const saved = localStorage.getItem('theme');
@@ -113,6 +113,29 @@
       language and produces the same kind of result. It&rsquo;s progressive
       disclosure applied to prompting: expertise changes your input style,
       not your capability.</p>
+          <figure class="a-fig fluency">
+            <div class="panel">
+              <div class="cols">
+                <div><b>Plain language</b>
+                  <div class="box"><img src="media/Kokorolab/fluency-natural-prompt.webp" width="626" height="272" loading="lazy" alt="Prompt box: A girl with long silver twin-tails making a heart with both hands and winking, wearing a pastel oversized hoodie, cherry blossoms falling behind her, soft afternoon light, upper body."></div>
+                  <div class="pair"><img src="media/Kokorolab/fluency-natural-1.webp" width="640" height="865" loading="lazy" alt="Generated image: a silver-haired girl with twin-tails winks and makes a heart with both hands, in a lilac and pink hoodie, under cherry blossoms."><img src="media/Kokorolab/fluency-natural-2.webp" width="640" height="865" loading="lazy" alt="Second image from the same prompt: a closer view, in a lilac hoodie with mint trim."></div></div>
+                <div><b>Tags</b>
+                  <div class="box"><img src="media/Kokorolab/fluency-tags-prompt.webp" width="672" height="338" loading="lazy" alt="Prompt box: 1girl, solo, silver hair, long hair, twintails, heart hands, one eye closed, smile, looking at viewer, oversized hoodie, pastel colors, cherry blossoms, falling petals, soft lighting, upper body. A suggestion row under the box offers the tag upper body."></div>
+                  <div class="pair"><img src="media/Kokorolab/fluency-tags-1.webp" width="640" height="865" loading="lazy" alt="Generated image: a girl with pale silver-blue twin-tails winks and makes a heart with both hands, in a pink hoodie, under cherry blossoms."><img src="media/Kokorolab/fluency-tags-2.webp" width="640" height="865" loading="lazy" alt="Second image from the same prompt: pale lilac hair with blossoms in it, in a pastel blue and pink hoodie."></div></div>
+              </div>
+              <table><thead><tr><th scope="col">Said in plain language</th><th scope="col">Said in tags</th></tr></thead><tbody>
+                <tr><td>a girl</td><td><code>1girl, solo</code></td></tr>
+                <tr><td>long silver twin-tails</td><td><code>silver hair, long hair, twintails</code></td></tr>
+                <tr><td>making a heart with both hands</td><td><code>heart hands</code></td></tr>
+                <tr><td>winking</td><td><code>one eye closed</code></td></tr>
+                <tr><td>wearing a pastel oversized hoodie</td><td><code>oversized hoodie, pastel colors</code></td></tr>
+                <tr><td>cherry blossoms falling behind her</td><td><code>cherry blossoms, falling petals</code></td></tr>
+                <tr><td>soft afternoon light</td><td><code>soft lighting</code></td></tr>
+                <tr><td>upper body</td><td><code>upper body</code></td></tr>
+              </tbody></table>
+            </div>
+            <figcaption>The same idea typed two ways into the same prompt box, with the same model, size and image count, and no fixed seed. The tag version also adds <em>smile</em> and <em>looking at viewer</em>. As you type tags, the box suggests matching ones. Images cropped at the bottom edge.</figcaption>
+          </figure>
         </section>
         <section class="a-sec" id="story">
           <p class="kicker">Story</p>
